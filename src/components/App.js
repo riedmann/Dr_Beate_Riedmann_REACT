@@ -34,9 +34,9 @@ class App extends Component {
         </Section>
         <Section id="map" bgcolor="#A9BCD0">
           <TopPadding padding="100">
-            <div style={{ textAlign: 'center', paddingBottom: '50px' }}>
+            <div style={{ textAlign: 'center', padding: '50px' }}>
               <h2>Am Rathausplatz 4, 6850 Dornbirn</h2>
-              <iframe style={{paddingTop:'20px'}} width="600" height="500" id="gmap_canvas" src="https://maps.google.com/maps?q=htl%20dornbirn&t=k&z=17&ie=UTF8&iwloc=&output=embed" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+              <iframe title="map" style={{paddingTop:'20px'}} width="100%" height="500" id="gmap_canvas" src="https://maps.google.com/maps?q=htl%20dornbirn&t=k&z=17&ie=UTF8&iwloc=&output=embed" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
             </div>
           </TopPadding>
         </Section >
