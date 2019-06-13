@@ -100,8 +100,7 @@ h1 {
   bottom: 0;
   left: 0;
   margin: 0;
-
-  background-color: rgba(27, 55, 105);
+  background-color: rgb(27, 55, 105);
   padding: 15px;
   position: fixed;
   z-index: 2000;
@@ -186,7 +185,8 @@ h1 {
   }
 
   .navbar-color {
-    background-color: #88A1A6BB;
+    
+    background-color: rgb(27, 56, 105, 0.726);
     animation-name: fadeInOpacity;
     animation-iteration-count: 1;
     animation-timing-function: ease-in;
