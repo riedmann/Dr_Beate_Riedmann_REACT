@@ -22,7 +22,7 @@ export default class ServiceGrid extends Component {
             .then(response => {
 
                 this.setState({
-                    title: response.data.data[0].name,
+                    title: response.data.data[0].title,
                     description: response.data.data[0].description
                 })
 
@@ -55,7 +55,7 @@ export default class ServiceGrid extends Component {
             
             data.push(
                 <Grid item xs={12} sm={12} md={6} key={service.id}>
-                    <ServiceCard name={service.name} description={service.description} image={image} />
+                    <ServiceCard name={service.title} description={service.description} image={image} />
                 </Grid>
             )
         }

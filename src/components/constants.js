@@ -1,4 +1,4 @@
-var base = "https://itlabor2.htldornbirn.vol.at/api/";
+var base = "https://riedmann.rocks/apidr/";
 module.exports ={
     
     BASE_URL: base ,
