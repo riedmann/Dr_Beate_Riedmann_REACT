@@ -40,8 +40,6 @@ export default class HeaderCarousel1 extends Component {
 
     getSlides = () => {
         var data = [];
-        var image = constants.BASE_URL;
-
         var scontent = {};
 
         for (var i = 0; i < this.state.titles.length; i++) {

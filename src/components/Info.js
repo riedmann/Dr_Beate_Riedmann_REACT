@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import axios from 'axios';
+import styles from './Info.module.css';
 import constants from './constants';
 
 export default class Section extends Component {
@@ -25,7 +26,7 @@ export default class Section extends Component {
 
     render() {
         return (<div className="container heading">
-            <div style={{ textAlign: 'center', color: 'white', fontSize: '1.5em' }}>
+            <div className={styles.info}>
                 <ul style={{ listStyleType: 'none' }}>
                     <li>{this.state.data.line1}</li>
                     <li>{this.state.data.line2}</li>

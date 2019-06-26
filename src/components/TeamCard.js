@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import WOW from 'wowjs';
+
 import styles from './TeamCard.module.css';
 import cx from 'classnames';
 
@@ -12,7 +12,7 @@ export default class TeamCarde extends Component {
     }
 
     componentDidMount() {
-        const wow = new WOW.WOW();
+        //const wow = new WOW.WOW();
         //wow.init();
     }
 
