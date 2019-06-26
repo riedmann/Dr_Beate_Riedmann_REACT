@@ -82,7 +82,7 @@ export default class AppBar extends Component {
                                     <FaBars />
                                 </div>
                                 <div className="mobile-menu-heading">
-                                    <h3>Dr. Riedmann</h3>
+                                    <h3>Frauenzimmer</h3>
                                 </div>
                               
                             </div>
