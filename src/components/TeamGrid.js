@@ -44,8 +44,7 @@ class TeamGrid extends Component {
         for (var i = 0; i < this.state.teamMembers.length; i++) {
             var teamMember = this.state.teamMembers[i];
             
-            var image = constants.BASE_URL;
-            image += teamMember.image != null ? teamMember.image.data.url : null
+            const image = teamMember.image != null ? teamMember.image.data.full_url : null
             data.push(
                 <Grid item xs={12} sm={12} md={6} key={teamMember.id}>
                     <TeamCard name={teamMember.title} description={teamMember.description}  image={image} />

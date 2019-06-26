@@ -46,7 +46,7 @@ export default class HeaderCarousel1 extends Component {
 
         for (var i = 0; i < this.state.titles.length; i++) {
             var item = this.state.titles[i];
-            var itemImage = image + item.image.data.url;
+            var itemImage =  item.image.data.full_url;
             var style = {
                 backgroundImage: `url(${itemImage})`,
                 backgroundSize: "cover",
