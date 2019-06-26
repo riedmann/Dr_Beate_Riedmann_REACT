@@ -13,13 +13,13 @@ export default class TeamCarde extends Component {
 
     componentDidMount() {
         const wow = new WOW.WOW();
-        wow.init();
+        //wow.init();
     }
 
     render() {
 
         return (
-            <div className={cx(styles.guideCardContainer, "wow", "zoomIn")}>
+            <div className={cx(styles.guideCardContainer, "wow", "zoomIn", "shadow")}>
                 <div style={this.bg} className={styles.imageBackground}>
 
                 </div>

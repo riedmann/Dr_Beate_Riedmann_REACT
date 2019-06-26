@@ -6,7 +6,7 @@ import cx from 'classnames';
 export default class ServiceCard extends Component {
     componentDidMount() {
         const wow = new WOW.WOW();
-        wow.init();
+        //wow.init();
     }
 
     render() {

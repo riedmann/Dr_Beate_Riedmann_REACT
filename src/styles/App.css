@@ -71,7 +71,11 @@ h1 {
   width: 100%;
   position: fixed;
   height: 55px;
-  
+
+}
+
+.navbar a:hover {
+  color: rgb(153, 142, 142);
 }
 
 .navbar-collapse {
@@ -125,19 +129,19 @@ h1 {
   margin-bottom: 20px;
 }
 
-.menu-icon{
-  display:flex;
+.menu-icon {
+  display: flex;
   justify-content: space-between;
-  width:90%;
-  margin:auto;
+  width: 90%;
+  margin: auto;
 }
 
-.menu-open-icon{
+.menu-open-icon {
   font-size: 30px;
-  margin-top:15px;
+  margin-top: 15px;
 }
 
-.menu-open-icon:hover{
+.menu-open-icon:hover {
   cursor: pointer;
 }
 
@@ -185,8 +189,8 @@ h1 {
   }
 
   .navbar-color {
-    
-    background-color: rgb(27, 56, 105, 0.726);
+
+    background-color: rgb(27, 56, 105, 0.85);
     animation-name: fadeInOpacity;
     animation-iteration-count: 1;
     animation-timing-function: ease-in;
@@ -207,13 +211,13 @@ h1 {
     }
 
     100% {
-      background-color: rgb(146, 170, 171, 0.9);
+      background-color: rgb(27, 56, 105, 0.85);
     }
   }
 
   @keyframes fadeOutOpacity {
     0% {
-      background-color: rgb(146, 170, 171, 0.9);
+      background-color: rgb(27, 56, 105, 0.85);
     }
 
     100% {
@@ -233,11 +237,17 @@ h1 {
   }
 
   .navbar a:hover {
-    color: rgb(39, 28, 28);
+    color: rgb(153, 142, 142);
   }
 
   navbar-header {
     padding-top: 7px;
-    padding-right:7px;
+    padding-right: 7px;
   }
+}
+
+.shadow {
+  -webkit-box-shadow: 3px -4px 42px -17px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 3px -4px 42px -17px rgba(0, 0, 0, 0.75);
+  box-shadow: 3px -4px 42px -17px rgba(0, 0, 0, 0.75);
 }
