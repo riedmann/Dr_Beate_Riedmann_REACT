@@ -253,6 +253,8 @@ h1 {
 }
 
 .footer{
+  display:flex;
+  justify-content: space-between;
   min-height: 40px;
   background-color: #00334C;
   padding:40px;

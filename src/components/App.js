@@ -46,8 +46,11 @@ class App extends Component {
         <Section id="contact" bgcolor="#373F51" padding="90">
           <Info/>
         </Section>
+
         <div class="footer">
-          <a href="./public/impressum.html">impressum</a>
+          <a href="/impressum">Impressum</a>
+          <div>© Dr. Beate Riedmann</div>
+
         </div>
 
       </div >

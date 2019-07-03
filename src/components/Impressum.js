@@ -1,16 +1,15 @@
 import React, { Component } from 'react';
-import axios from 'axios';
-import styles from './Info.module.css';
-import constants from './constants';
+import styles from './Impressum.module.css';
 
 export default class Impressum extends Component {
-   
+
     render() {
-        return (<div className="container heading">
-            <div>
-               impressum
+        return (
+            <div className={styles.impressum}>
+
+                <h1>Impressum</h1>
+
             </div>
-        </div>
         )
     }
 
