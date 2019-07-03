@@ -137,7 +137,7 @@ export default class HeaderCarousel1 extends Component {
         for (var i = 0; i < this.state.titles.length; i++) {
             var name = "radio" + i;
             var styleLocal = this.state.index === i ? styleRadioChecked : styleRadioNotChecked;
-            data.push(<label data-id={i} for={name} style={styleLocal} className={styles.label} onClick={this.setPageNumber} key={"l" + i} />)
+            data.push(<label data-id={i} htmlFor={name} style={styleLocal} className={styles.label} onClick={this.setPageNumber} key={"l" + i} />)
         }
         return data;
     }
