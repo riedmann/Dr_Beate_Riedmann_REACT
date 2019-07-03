@@ -251,3 +251,10 @@ h1 {
   -moz-box-shadow: 3px -4px 42px -17px rgba(0, 0, 0, 0.75);
   box-shadow: 3px -4px 42px -17px rgba(0, 0, 0, 0.75);
 }
+
+.footer{
+  min-height: 40px;
+  background-color: #00334C;
+  padding:40px;
+  color:white;
+}

@@ -20,7 +20,7 @@ class App extends Component {
     return (
       <div>
         <AppBar active="0" />
-        <Section id="main" bgimage="./images/berg.jpg" style={{ textAlign: 'center' }} >
+        <Section id="main" style={{ textAlign: 'center' }} >
           <HeaderCarousel2 />
         </Section>
         <Section id="team" bgcolor="#454143">
@@ -46,6 +46,9 @@ class App extends Component {
         <Section id="contact" bgcolor="#373F51" padding="90">
           <Info/>
         </Section>
+        <div class="footer">
+          <a href="./public/impressum.html">impressum</a>
+        </div>
 
       </div >
     );
