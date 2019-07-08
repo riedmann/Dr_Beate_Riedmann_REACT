@@ -33,6 +33,8 @@ export default class Section extends Component {
 
                     <li>{this.state.data.line3}</li>
                     <li>{this.state.data.line4}</li>
+                    <li>{this.state.data.line5}</li>
+                    <li>{this.state.data.line6}</li>
                 </ul>
             </div>
         </div>
