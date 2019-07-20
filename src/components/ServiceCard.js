@@ -1,7 +1,6 @@
 import React, { Component } from 'react';
 
 import styles from './ServiceCard.module.css';
-import cx from 'classnames';
 
 export default class ServiceCard extends Component {
     componentDidMount() {
