@@ -57,7 +57,7 @@ export default class HeaderCarousel1 extends Component {
                         {this.getLeftArrow()}
                         <div className={styles.sliderContentText}>
                             <h4 className={styles.h4}>{item.title}</h4>
-                            <h2 className={styles.h2}>{item.description}</h2>
+                            <div dangerouslySetInnerHTML={ {__html: item.description} } />
                         </div>
                         {this.getRightArrow()}
                     </div>

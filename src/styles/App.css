@@ -34,6 +34,10 @@ h1 {
   font-size: 1.8em;
 }
 
+h2{
+  font-size: 1.4em;
+}
+
 .header {
   background-color: #00334C;
   position: fixed;
@@ -61,6 +65,16 @@ h1 {
   h1 {
     font-size: 4.5em;
     font-weight: 900;
+  }
+
+  h2{
+    font-size: 3em;
+    font-weight: 700;
+  }
+
+  h3{
+    font-size: 2em;
+    font-weight: 700;
   }
 
   p {
