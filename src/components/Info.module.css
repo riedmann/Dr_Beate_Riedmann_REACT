@@ -1,14 +1,6 @@
 .info{
-    text-align: center;
     color:white;
-    font-size: 1.2em;
+    text-align: center;    
 }
 
 
-@media(min-width:700px) {
-    .info{
-        text-align: center;
-        color:white;
-        font-size: 1.5em;
-    }
-}

@@ -27,15 +27,8 @@ export default class Section extends Component {
     render() {
         return (<div className="container heading">
             <div className={styles.info}>
-                <ul style={{ listStyleType: 'none' }}>
-                    <li>{this.state.data.line1}</li>
-                    <li>{this.state.data.line2}</li>
-
-                    <li>{this.state.data.line3}</li>
-                    <li>{this.state.data.line4}</li>
-                    <li>{this.state.data.line5}</li>
-                    <li>{this.state.data.line6}</li>
-                </ul>
+                <div dangerouslySetInnerHTML={ {__html: this.state.data.info} } />
+                
             </div>
         </div>
         )
