@@ -8,6 +8,7 @@ import TeamGrid from './TeamGrid';
 import HeaderCarousel2 from './HeaderCarousel.2';
 import ServiceGrid from './ServiceGrid';
 import Info from './Info';
+import Praxis from './Praxis';
 
 
 class App extends Component {
@@ -41,6 +42,9 @@ class App extends Component {
             <TopPadding padding="90">
               <TeamGrid />
             </TopPadding>
+          </Section>
+          <Section id="praxis" bgcolor="#00675D" padding="90">
+            <Praxis />
           </Section>
           <Section id="service" bgcolor="#454143">
             <TopPadding padding="90">

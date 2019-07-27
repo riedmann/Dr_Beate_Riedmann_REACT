@@ -95,6 +95,9 @@ export default class AppBar extends Component {
                                         <a href="team" onClick={this.onNavClick} className="section-scroll">Team</a>
                                     </li>
                                     <li>
+                                        <a href="praxis" onClick={this.onNavClick} className="section-scroll">Praxis</a>
+                                    </li>
+                                    <li>
                                         <a href="service" onClick={this.onNavClick} className="section-scroll">Leistungen</a>
                                     </li>
                                     <li>
