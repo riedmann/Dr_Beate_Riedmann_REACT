@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "alias": "frauenzimmerdornbirn.at",
+  "alias": ["frauenzimmerdornbirn.at","www.frauenzimmerdornbirn.at"],
   "name": "dr beate riedmann",
   "builds": [
       { "src": "package.json", "use": "@now/static-build", "config": { "distDir": "build" } }

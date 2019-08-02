@@ -25,7 +25,7 @@ export default class Section extends Component {
     render() {
         return (
             <div id={this.props.id} className="section-all" style={this.divStyle}>
-                <div>{this.props.children}</div>
+                <div className={this.props.classname}>{this.props.children}</div>
             </div>
         )
     }

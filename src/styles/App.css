@@ -10,6 +10,7 @@ body,
   height: 100vh;
   color: white;
 }
+
 body {
   font-family: 'Montserrat', sans-serif;
 }
@@ -34,7 +35,7 @@ h1 {
   font-size: 1.8em;
 }
 
-h2{
+h2 {
   font-size: 1.4em;
 }
 
@@ -46,20 +47,38 @@ h2{
   text-align: left;
   top: 0;
 }
+
 .shadow {
   -webkit-box-shadow: 3px -4px 42px -17px rgba(0, 0, 0, 0.75);
   -moz-box-shadow: 3px -4px 42px -17px rgba(0, 0, 0, 0.75);
   box-shadow: 3px -4px 42px -17px rgba(0, 0, 0, 0.75);
 }
 
-.footer{
-  display:flex;
+.footer {
+  display: flex;
   justify-content: space-between;
   min-height: 40px;
   background-color: #00334C;
-  padding:40px;
-  color:white;
+  padding: 40px;
+  color: white;
 }
+.praxis{
+  width:80%;
+  margin:auto;
+}
+.praxis ul{
+  width:90%;
+  margin-left:100px;
+  text-align: left;
+  margin:auto;
+  padding-left: 0px;
+}
+
+.praxis li{
+  margin-left:15%;
+  font-size:0.8em;
+}
+
 
 @media(min-width:750px) {
   h1 {
@@ -67,12 +86,12 @@ h2{
     font-weight: 900;
   }
 
-  h2{
+  h2 {
     font-size: 3em;
     font-weight: 700;
   }
 
-  h3{
+  h3 {
     font-size: 2em;
     font-weight: 700;
   }
@@ -89,5 +108,22 @@ h2{
   .heading h2 {
     font-weight: 200;
     font-size: 50px;
+  }
+
+  .praxis {
+    width: 80%;
+    margin: auto;
+  }
+
+  .praxis ul {
+    width: 60%;
+    margin-left: 100px;
+    text-align: left;
+    margin: auto;
+  }
+
+  .praxis li {
+    margin-left: 15%;
+    font-size:1em;
   }
 }

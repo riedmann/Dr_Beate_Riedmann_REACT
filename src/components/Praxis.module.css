@@ -3,4 +3,9 @@
     text-align: center;    
 }
 
+.info ul{
+    text-decoration: none;
+    background-color: green;
+}
+
 

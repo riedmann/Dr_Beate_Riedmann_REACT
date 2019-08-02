@@ -124,7 +124,7 @@ header h1 {
 
   .navbar-color {
 
-    background-color: rgb(27, 56, 105, 0.85);
+    background-color: rgba(10, 30, 65, 0.85);
     animation-name: fadeInOpacity;
     animation-iteration-count: 1;
     animation-timing-function: ease-in;
@@ -145,13 +145,13 @@ header h1 {
     }
 
     100% {
-      background-color: rgb(27, 56, 105, 0.85);
+      background-color: rgba(10, 30, 65, 0.85);
     }
   }
 
   @keyframes fadeOutOpacity {
     0% {
-      background-color: rgb(27, 56, 105, 0.85);
+      background-color: rgba(10, 30, 65, 0.85);
     }
 
     100% {
