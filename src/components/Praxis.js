@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import axios from 'axios';
-import styles from './Info.module.css';
+import styles from './Praxis.module.css';
 import constants from './constants';
 
 export default class Section extends Component {

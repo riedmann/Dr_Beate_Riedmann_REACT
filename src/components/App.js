@@ -43,7 +43,7 @@ class App extends Component {
               <TeamGrid />
             </TopPadding>
           </Section>
-          <Section id="praxis" bgcolor="#00675D" classname="praxis" padding="90">
+          <Section id="praxis" bgcolor="#00675D" classname="praxis">
             <Praxis />
           </Section>
           <Section id="service" bgcolor="#454143">
