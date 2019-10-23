@@ -103,11 +103,13 @@ export default class AppBar extends Component {
                                     <li>
                                         <a href="map" onClick={this.onNavClick} className="section-scroll">Anreise</a>
                                     </li>
-                                  
-                           
                                     <li>
                                         <a href="contact" onClick={this.onNavClick} className="section-scroll">Öffnungszeiten & Kontakt</a>
                                     </li>
+                                    <li>
+                                        <a href="https://home.cgm-life.de/portal//#/appointment/?institution=dc647902-4d8e-4125-9bfc-d50d2aefbfa1" target="_blank" className="section-scroll">Terminvereinbarung</a>
+                                    </li>
+                                    
                                 </ul>
                             </div>
                         </div>
