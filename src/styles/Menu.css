@@ -133,10 +133,6 @@ header h1 {
 
   .navbar-transparent {
     background-color: transparent;
-    animation-name: fadeOutOpacity;
-    animation-iteration-count: 1;
-    animation-timing-function: ease-in;
-    animation-duration: 0.2s;
   }
 
   @keyframes fadeInOpacity {
