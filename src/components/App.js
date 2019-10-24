@@ -26,47 +26,51 @@ class App extends Component {
   }
 
   render() {
-    return (
-      <div>
-        <AppBar active="0" />
-        <Section id="main" style={{ textAlign: 'center' }} >
-          <HeaderCarousel2 />
-        </Section>
-        <Section id="team" bgcolor="#454143">
-          <TopPadding padding="90">
-            <TeamGrid />
-          </TopPadding>
-        </Section>
-        <Section id="praxis" bgcolor="#00675D" classname="praxis">
-          <Praxis />
-        </Section>
-        <Section id="service" bgcolor="#454143">
-          <TopPadding padding="90">
-            <ServiceGrid />
-          </TopPadding>
-        </Section>
-        <Section id="map" bgcolor="#454143">
-          <TopPadding padding="40">
-            <div style={{ textAlign: 'center', padding: '50px' }}>
-              <h1>Riedgasse 2, 6850 Dornbirn</h1>
-              <iframe title="map" className="shadow" width="100%" height="500" id="gmap_canvas" src="https://maps.google.com/maps?q=riedgasse%202%20dornbirn&t=&z=17&ie=UTF8&iwloc=&output=embed" scrolling="no" ></iframe>
-            </div>
-          </TopPadding>
-        </Section >
+    if (this.state.isLoading) {
+      return (<div>loading</div>);
+    } else {
+      return (
+        <div>
+          <AppBar active="0" />
+          <Section id="main" style={{ textAlign: 'center' }} >
+            <HeaderCarousel2 />
+          </Section>
+          <Section id="team" bgcolor="#454143">
+            <TopPadding padding="90">
+              <TeamGrid />
+            </TopPadding>
+          </Section>
+          <Section id="praxis" bgcolor="#00675D" classname="praxis">
+            <Praxis />
+          </Section>
+          <Section id="service" bgcolor="#454143">
+            <TopPadding padding="90">
+              <ServiceGrid />
+            </TopPadding>
+          </Section>
+          <Section id="map" bgcolor="#454143">
+            <TopPadding padding="40">
+              <div style={{ textAlign: 'center', padding: '50px' }}>
+                <h1>Riedgasse 2, 6850 Dornbirn</h1>
+                <iframe title="map" className="shadow" width="100%" height="500" id="gmap_canvas" src="https://maps.google.com/maps?q=riedgasse%202%20dornbirn&t=&z=17&ie=UTF8&iwloc=&output=embed" scrolling="no" ></iframe>
+              </div>
+            </TopPadding>
+          </Section >
 
 
-        <Section id="contact" bgcolor="#454143" padding="90">
-          <Info />
-        </Section>
+          <Section id="contact" bgcolor="#454143" padding="90">
+            <Info />
+          </Section>
 
-        <div className="footer">
-          <a href="/impressum">Impressum</a>
-          <div>© Dr. Beate Riedmann</div>
+          <div className="footer">
+            <a href="/impressum">Impressum</a>
+            <div>© Dr. Beate Riedmann</div>
 
-        </div>
+          </div>
 
-      </div >
-    );
+        </div >
+      );
+    }
   }
 }
 
