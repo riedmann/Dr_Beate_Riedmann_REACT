@@ -58,7 +58,7 @@ export default class AppBar extends Component {
 
     }
 
-    closeMenu = ()=> {
+    closeMenu = () => {
         this.setState({
             menuClass: "collapse navbar-collapse open-drawer",
             isMobile: true
@@ -70,7 +70,7 @@ export default class AppBar extends Component {
             menuClass: "open-drawer-active open-drawer",
             isMobile: true
         })
-        
+
     }
 
     render() {
@@ -79,21 +79,21 @@ export default class AppBar extends Component {
                 <nav className={this.state.activeStyle}>
                     <div>
                         <div className="navbar-header" >
-                            <div className="menu-icon">
-                                <div className="menu-bar " onClick={this.toggleMenu}>
-                                    <div className="menu-open-icon">
-                                        <FaBars />
-                                    </div>
-                                    <div className="mobile-menu-heading">
-                                        <h3>Frauenzimmer</h3>
-                                    </div>
+                            <div className="menu-icon" onClick={this.toggleMenu}>
+
+                                <div className="menu-open-icon">
+                                    <FaBars />
                                 </div>
+                                <div className="mobile-menu-heading">
+                                    <h3>Frauenzimmer</h3>
+                                </div>
+
                             </div>
                             <div className={this.state.menuClass} id="custom-collapse">
                                 <div className="closeicon" onClick={this.closeMenu}>
-                                    <FaTimes/>
+                                    <FaTimes />
                                 </div>
-                                
+
                                 <ul>
                                     <li>
                                         <a href="main" onClick={this.onNavClick} className="section-scroll">Home</a>
