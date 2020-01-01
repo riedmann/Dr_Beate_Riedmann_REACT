@@ -15,12 +15,20 @@
     z-index: 200;
     padding: 40px;
     color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
     
 }
 
+
+
 .textdiv h2{
     font-size:1.4em;
-    padding-top:30%;
+    padding:10px;
+    border-radius: 5px;
+    background-color:#3c313178;
 }
 
 .cardContainer:hover .overlay{
