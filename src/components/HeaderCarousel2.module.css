@@ -46,7 +46,6 @@
 
 
 
-/* Slider Inner Slide Effect */
 .h2 {
   position: relative;
   color: white;
@@ -82,9 +81,11 @@
   transform: translate(0, -20);
   cursor: pointer;
 }
+
 .sliderContentText {
   width:60%;
   text-align: center;
+  
 }
 
 /* Responsive */
