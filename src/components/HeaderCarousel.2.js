@@ -48,6 +48,7 @@ export default class HeaderCarousel1 extends Component {
             var style = {
                 backgroundImage: `url(${itemImage})`,
                 backgroundSize: "cover",
+                backgroundPosition: "center",
                 height: "100vh"
             }
 

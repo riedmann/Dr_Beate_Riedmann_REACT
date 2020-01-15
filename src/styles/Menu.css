@@ -112,7 +112,7 @@ header h1 {
 }
 
 /*Desktop Navbar*/
-@media(min-width:750px) {
+@media(min-width:800px) {
 
   .closeicon{
     display: none;
@@ -150,7 +150,7 @@ header h1 {
   }
 
   .navbar-transparent {
-    background-color: transparent;
+    background-color: #00334C88;
   }
 
   @keyframes fadeInOpacity {
