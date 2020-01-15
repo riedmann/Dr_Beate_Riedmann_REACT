@@ -32,11 +32,11 @@ a {
 }
 
 h1 {
-  font-size: 1.8em;
+  font-size: 1.4em;
 }
 
 h2 {
-  font-size: 1.4em;
+  font-size: 1.2em;
 }
 
 .header {
@@ -82,7 +82,7 @@ h2 {
 
 @media(min-width:800px) {
   h1 {
-    font-size: 4.5em;
+    font-size: 4em;
     font-weight: 900;
   }
 
