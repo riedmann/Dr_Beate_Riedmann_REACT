@@ -44,17 +44,21 @@
   border: solid 2px rgb(255, 255, 255);
   cursor: pointer;
 }
-
+.title {
+  font-size: 1rem;
+  color: rgba(224, 224, 224, 0.5);
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
 
 
 .infotext {
-  
   color: white;
   font-size: 1.5rem;
   font-weight: 500;
   line-height: 1.2;
   margin-top: 10px;
- 
 }
 
 .nebentext{
@@ -68,16 +72,7 @@
   
 }
 
-.maintitle {
-  
-  font-size: 1rem;
-  color: rgba(224, 224, 224, 0.8);
-  font-weight: bold;
-  text-transform: uppercase;
-  line-height: 1.2;
-  
 
-}
 
 
 .arrow {

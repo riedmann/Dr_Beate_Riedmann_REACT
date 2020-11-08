@@ -70,6 +70,7 @@ export default class HeaderCarousel1 extends Component {
                     <div className={styles.sliderContent} style={scontent}>
                         {this.getLeftArrow()}
                         <div className={styles.sliderContentText}>
+                            <div className={styles.title}>{item.title}</div>
                             <div className={styles.infotext}>{item.hauptinfo}</div>
                             <div className={styles.nebentext}>{item.nebeninfo}</div>
                         </div>
