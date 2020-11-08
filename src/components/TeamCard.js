@@ -25,7 +25,7 @@ export default class TeamCarde extends Component {
                 </div>
                 <div className={styles.textdiv}>
                     <h2>{this.props.name}</h2>
-                    <p>{this.props.description}</p>
+                    <p className={styles.text}>{this.props.description}</p>
                 </div>
 
             </div>

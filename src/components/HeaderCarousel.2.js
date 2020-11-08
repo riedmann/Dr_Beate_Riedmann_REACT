@@ -52,13 +52,11 @@ export default class HeaderCarousel1 extends Component {
                 height: "100vh",
 
             }
-            if (i == 0) {
+            if (i <= 1) {
                 style = {
                     background: `
-                    linear-gradient(
-                      rgba(0, 0, 0, 0.5),
-                      rgba(0, 0, 0, 0.5)
-                    ), url(${itemImage})`,
+                        radial-gradient(circle, rgba(0,0,0,0.6) 29%, rgba(0,0,0,0) 100%), 
+                        url(${itemImage})`,
                     backgroundSize: "cover",
                     backgroundPosition: "center",
                     height: "100vh",

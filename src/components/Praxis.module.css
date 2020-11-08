@@ -5,7 +5,12 @@
 
 .info ul{
     text-decoration: none;
-    
+    list-style-type: symbols();
 }
+
+.info li{
+    font-weight: 100;
+}
+
 
 
