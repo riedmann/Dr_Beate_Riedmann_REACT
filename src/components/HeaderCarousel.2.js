@@ -44,12 +44,25 @@ export default class HeaderCarousel1 extends Component {
 
         for (var i = 0; i < this.state.titles.length; i++) {
             var item = this.state.titles[i];
-            var itemImage =  item.image.data.full_url;
+            var itemImage = item.image.data.full_url;
             var style = {
-                backgroundImage: `url(${itemImage})`,
+                background: `url(${itemImage})`,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
-                height: "100vh"
+                height: "100vh",
+
+            }
+            if (i <= 1) {
+                style = {
+                    background: `
+                        radial-gradient(circle, rgba(0,0,0,0.6) 29%, rgba(0,0,0,0) 100%), 
+                        url(${itemImage})`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    height: "100vh",
+
+                }
+
             }
 
             data.push(
@@ -57,8 +70,8 @@ export default class HeaderCarousel1 extends Component {
                     <div className={styles.sliderContent} style={scontent}>
                         {this.getLeftArrow()}
                         <div className={styles.sliderContentText}>
-                            <h4 className={styles.h4}>{item.title}</h4>
-                            <div dangerouslySetInnerHTML={ {__html: item.description} } />
+                            <div className={styles.infotext}>{item.hauptinfo}</div>
+                            <div className={styles.nebentext}>{item.nebeninfo}</div>
                         </div>
                         {this.getRightArrow()}
                     </div>
@@ -97,7 +110,7 @@ export default class HeaderCarousel1 extends Component {
         }
         return (
             <div className={styles.arrow}>
-                <FontAwesomeIcon icon={faAngleDoubleLeft} onClick={this.prevSlide}  style={color} />
+                <FontAwesomeIcon icon={faAngleDoubleLeft} onClick={this.prevSlide} style={color} />
             </div>
         )
     }
@@ -155,7 +168,7 @@ export default class HeaderCarousel1 extends Component {
     render() {
         const { index } = this.state;
         return (
-            <div>
+            <div className={styles.container}>
                 <SwipeableViews enableMouseEvents index={index} onChangeIndex={(index => this.setState({ index: index }))}>
                     {this.getSlides()}
                 </SwipeableViews>
@@ -165,6 +178,7 @@ export default class HeaderCarousel1 extends Component {
                     {this.getLabels()}
 
                 </div>
+                <div className={styles.overlay}></div>
             </div>
         )
     }

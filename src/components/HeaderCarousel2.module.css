@@ -13,6 +13,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
 }
 
 .sliderContent {
@@ -20,7 +21,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 90%;
+  width: 80%;
   z-index: 1000;
 }
 
@@ -46,28 +47,35 @@
 
 
 
-.h2 {
-  position: relative;
+.infotext {
+  
   color: white;
-  font-weight: 900;
-  text-transform: capitalize;
-  font-size: 50px;
-  font-weight: 800;
+  font-size: 1.5rem;
+  font-weight: 500;
   line-height: 1.2;
-  opacity: 1;
-  margin-top: 0;
-  letter-spacing: 2px;
-
+  margin-top: 10px;
+ 
 }
 
-.h4 {
+.nebentext{
   position: relative;
-  font-size: 22px;
+  top:20px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 100;
+  line-height: 1.2;
+  margin-top: 15px;
+  
+}
+
+.maintitle {
+  
+  font-size: 1rem;
   color: rgba(224, 224, 224, 0.8);
   font-weight: bold;
   text-transform: uppercase;
   line-height: 1.2;
-  opacity: 1;
+  
 
 }
 
@@ -83,10 +91,22 @@
 }
 
 .sliderContentText {
-  width:60%;
+  width:95%;
   text-align: center;
   
 }
+
+/*
+.overlay{
+  position: absolute;
+  top:0px;
+  bottom:0px;
+  left:0px;
+  right:0px;
+  background-color: black;
+  opacity:0.5;
+}
+*/
 
 /* Responsive */
 @media only screen and (max-width: 768px) {
@@ -96,16 +116,15 @@
 
 
   .arrow {
-
     font-size: 20px;
   }
 
   .h2 {
-    font-size: 20px;
+    font-size: 1.5rem;
   }
 
   .h4 {
-    font-size: 16px;
+    font-size: 1.1rem;
   }
 
   .sliderContent {
