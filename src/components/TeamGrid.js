@@ -46,7 +46,7 @@ class TeamGrid extends Component {
             
             const image = teamMember.image != null ? teamMember.image.data.full_url : null
             data.push(
-                <Grid item xs={12} sm={12} md={6} key={teamMember.id}>
+                <Grid item xs={12} sm={6} md={4} key={teamMember.id}>
                     <TeamCard name={teamMember.title} description={teamMember.description}  image={image} />
                 </Grid>
             )
