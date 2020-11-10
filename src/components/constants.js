@@ -1,4 +1,4 @@
-var base = "https://riedmann.rocks/public/_/";
+var base = "https://api.riedmann.rocks/frauenzimmer/";
 module.exports ={
     
     BASE_URL: base ,
