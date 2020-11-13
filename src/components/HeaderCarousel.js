@@ -25,7 +25,7 @@ const styleRadioNotChecked = {
 export default class HeaderCarousel extends Component {
     constructor(props) {
         super(props);
-        console.log("const:" + this.props)
+       
         this.state = {
            
             index: 0
@@ -64,7 +64,7 @@ export default class HeaderCarousel extends Component {
             
 
             data.push(
-                <div className={styles.slider} style={style} key={slide.id}>
+                <div key={slide.id} className={styles.slider} style={style} key={slide.id}>
                     <div className={styles.sliderContent} style={scontent}>
                         {this.getLeftArrow()}
                         <div className={styles.sliderContentText}>

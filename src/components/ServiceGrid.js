@@ -40,7 +40,7 @@ export default class ServiceGrid extends Component {
 
 			let image = '';
 			if (service.image) {
-				image = service.image.data.full_url;
+				image = service.image.data.thumbnails[7].url;
 			}
 
 			data.push(

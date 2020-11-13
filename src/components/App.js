@@ -36,16 +36,15 @@ class App extends Component {
         let slides = [];
         response.data.data.forEach(el => {
           let slide = {
+            id: el.id,
             maintext: el.hauptinfo,
             subtext: el.nebeninfo,
             title: el.title,
             image: el.image.data.thumbnails[5].url,
-            dark:el.darkbehindtext
+            dark: el.darkbehindtext
           }
           slides.push(slide);
         });
-
-        console.log(slides);
 
         this.setState({
           slides: slides
