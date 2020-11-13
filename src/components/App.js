@@ -5,24 +5,54 @@ import Section from './Section';
 import AppBar from './AppBar';
 import TopPadding from './TopPadding';
 import TeamGrid from './TeamGrid';
-import HeaderCarousel2 from './HeaderCarousel.2';
 import ServiceGrid from './ServiceGrid';
 import Info from './Info';
 import Praxis from './Praxis';
+import axios from 'axios';
+import HeaderCarousel from './HeaderCarousel.js'
 
 
 class App extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      isLoading: true
+      isLoading: true,
+      slides: []
     }
   }
 
   componentDidMount() {
     this.setState({
       isLoading: false
-    })
+    });
+    this.loadCarouselData();
+  }
+
+  loadCarouselData() {
+    axios
+      .get("https://api.riedmann.rocks/frauenzimmer/items/title_slider?fields=*.*.*&status=published")
+      .then(response => {
+
+        let slides = [];
+        response.data.data.forEach(el => {
+          let slide = {
+            maintext: el.hauptinfo,
+            subtext: el.nebeninfo,
+            title: el.title,
+            image: el.image.data.thumbnails[5].url,
+            dark:el.darkbehindtext
+          }
+          slides.push(slide);
+        });
+
+        console.log(slides);
+
+        this.setState({
+          slides: slides
+        })
+
+      })
+      .catch(error => console.log(error));
   }
 
   render() {
@@ -33,7 +63,7 @@ class App extends Component {
         <div>
           <AppBar active="0" />
           <Section id="main" style={{ textAlign: 'center' }} >
-            <HeaderCarousel2 />
+            <HeaderCarousel slides={this.state.slides} />
           </Section>
           <Section id="team" bgcolor="#454143">
             <TopPadding padding="90">

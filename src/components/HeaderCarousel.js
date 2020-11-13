@@ -1,8 +1,5 @@
 import React, { Component } from 'react';
-import styles from './HeaderCarousel2.module.css';
-import '../styles/App.css';
-import axios from 'axios';
-import constants from './constants';
+import styles from './HeaderCarousel.module.css';
 import SwipeableViews from 'react-swipeable-views';
 import { faAngleDoubleRight, faAngleDoubleLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -15,48 +12,48 @@ const styleRadioChecked = {
 const styleRadioNotChecked = {
     border: ''
 }
+/*
 
-export default class HeaderCarousel1 extends Component {
+ slide = {
+                maintext: "",
+                subtext: "",
+                title: "",
+                image: ""
+            },
+*/
+
+export default class HeaderCarousel extends Component {
     constructor(props) {
         super(props);
+        console.log("const:" + this.props)
         this.state = {
-            titles: [],
+           
             index: 0
         }
     }
 
-    componentDidMount() {
-        axios
-            .get(constants.TITLE_URL)
-            .then(response => {
-
-                this.setState({
-                    titles: response.data.data
-                })
-
-            })
-            .catch(error => console.log(error));
-    }
+    componentDidMount
 
     getSlides = () => {
         var data = [];
         var scontent = {};
 
-        for (var i = 0; i < this.state.titles.length; i++) {
-            var item = this.state.titles[i];
-            var itemImage = item.image.data.full_url;
+        for (var i = 0; i < this.props.slides.length; i++) {
+            var slide = this.props.slides[i];
+
             var style = {
-                background: `url(${itemImage})`,
+                background: `url(${slide.image})`,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 height: "100vh",
 
             }
-            if (i <= 1) {
+            
+            if (slide.dark) {
                 style = {
                     background: `
                         radial-gradient(circle, rgba(0,0,0,0.6) 29%, rgba(0,0,0,0) 100%), 
-                        url(${itemImage})`,
+                        url(${slide.image})`,
                     backgroundSize: "cover",
                     backgroundPosition: "center",
                     height: "100vh",
@@ -64,15 +61,16 @@ export default class HeaderCarousel1 extends Component {
                 }
 
             }
+            
 
             data.push(
-                <div className={styles.slider} style={style} key={item.id}>
+                <div className={styles.slider} style={style} key={slide.id}>
                     <div className={styles.sliderContent} style={scontent}>
                         {this.getLeftArrow()}
                         <div className={styles.sliderContentText}>
-                            <div className={styles.title}>{item.title}</div>
-                            <div className={styles.infotext}>{item.hauptinfo}</div>
-                            <div className={styles.nebentext}>{item.nebeninfo}</div>
+                            <div className={styles.title}>{slide.title}</div>
+                            <div className={styles.infotext}>{slide.maintext}</div>
+                            <div className={styles.nebentext}>{slide.subtext}</div>
                         </div>
                         {this.getRightArrow()}
                     </div>
@@ -87,7 +85,7 @@ export default class HeaderCarousel1 extends Component {
 
     getRightArrow = () => {
         var color = { color: 'white' };
-        if (this.state.index === this.state.titles.length - 1) {
+        if (this.state.index === this.props.slides.length - 1) {
             color = {
                 color: '#dcdee244'
             }
@@ -118,7 +116,7 @@ export default class HeaderCarousel1 extends Component {
 
     nextSlide = () => {
         var index = this.state.index + 1;
-        if (index > this.state.titles.length - 1) {
+        if (index > this.props.slides.length - 1) {
             index = 0;
         }
         this.setState({
@@ -129,7 +127,7 @@ export default class HeaderCarousel1 extends Component {
     prevSlide = () => {
         var index = this.state.index - 1;
         if (index < 0) {
-            index = this.state.titles.length - 1;
+            index = this.props.slides.length - 1;
         }
         this.setState({
             index: index
@@ -139,7 +137,7 @@ export default class HeaderCarousel1 extends Component {
     getRadios = () => {
         var data = [];
 
-        for (var i = 0; i < this.state.titles.length; i++) {
+        for (var i = 0; i < this.props.slides.length; i++) {
             var name = "radio" + i;
             data.push(<input className={styles.input} type="radio" id={name} key={"r" + i} />)
         }
@@ -149,7 +147,7 @@ export default class HeaderCarousel1 extends Component {
     getLabels = () => {
         var data = [];
 
-        for (var i = 0; i < this.state.titles.length; i++) {
+        for (var i = 0; i < this.props.slides.length; i++) {
             var name = "radio" + i;
             var styleLocal = this.state.index === i ? styleRadioChecked : styleRadioNotChecked;
             data.push(<label data-id={i} htmlFor={name} style={styleLocal} className={styles.label} onClick={this.setPageNumber} key={"l" + i} />)
