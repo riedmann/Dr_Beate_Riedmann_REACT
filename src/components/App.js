@@ -93,6 +93,7 @@ class App extends Component {
 
           <div className="footer">
             <a href="/impressum">Impressum</a>
+            <div>created by <a target="_blank" href="https://riedmann.rocks">riedmann.rocks</a></div>
             <div>© Dr. Beate Riedmann</div>
 
           </div>
