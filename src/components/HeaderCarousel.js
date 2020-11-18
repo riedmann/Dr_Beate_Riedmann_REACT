@@ -64,7 +64,7 @@ export default class HeaderCarousel extends Component {
             
 
             data.push(
-                <div key={slide.id} className={styles.slider} style={style} key={slide.id}>
+                <div key={slide.id} className={styles.slider} style={style} >
                     <div className={styles.sliderContent} style={scontent}>
                         {this.getLeftArrow()}
                         <div className={styles.sliderContentText}>
