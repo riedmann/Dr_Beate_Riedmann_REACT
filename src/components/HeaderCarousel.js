@@ -52,7 +52,7 @@ export default class HeaderCarousel extends Component {
             if (slide.dark) {
                 style = {
                     background: `
-                        radial-gradient(circle, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0) 100%), 
+                        radial-gradient(circle, rgba(0,0,0,0.8) 20%, rgba(0,0,0,0) 100%), 
                         url(${slide.image})`,
                     backgroundSize: "cover",
                     backgroundPosition: "center",
@@ -70,7 +70,8 @@ export default class HeaderCarousel extends Component {
                         <div className={styles.sliderContentText}>
                             <div className={styles.title}>{slide.title}</div>
                             <div className={styles.infotext}>{slide.maintext}</div>
-                            <div className={styles.nebentext}>{slide.subtext}</div>
+                            <div className={styles.subtext}>{slide.subtext}</div>
+                            <div className={styles.subsubtext}>{slide.subsubtext}</div>
                         </div>
                         {this.getRightArrow()}
                     </div>

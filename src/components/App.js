@@ -39,6 +39,7 @@ class App extends Component {
             id: el.id,
             maintext: el.hauptinfo,
             subtext: el.nebeninfo,
+            subsubtext: el.unterinfo,
             title: el.title,
             image: 'https://api.riedmann.rocks/frauenzimmer/assets/' + el.image.private_hash + '?key=slider',
             dark: el.darkbehindtext
