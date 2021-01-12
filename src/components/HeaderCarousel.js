@@ -52,7 +52,7 @@ export default class HeaderCarousel extends Component {
             if (slide.dark) {
                 style = {
                     background: `
-                        radial-gradient(circle, rgba(0,0,0,0.8) 20%, rgba(0,0,0,0) 100%), 
+                        radial-gradient(circle, rgba(0,0,0,0.8) 100%, rgba(0,0,0,0) 100%), 
                         url(${slide.image})`,
                     backgroundSize: "cover",
                     backgroundPosition: "center",
