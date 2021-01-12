@@ -91,7 +91,7 @@
   
 }
 
-/*
+
 .overlay{
   position: absolute;
   top:0px;
@@ -101,7 +101,7 @@
   background-color: black;
   opacity:0.5;
 }
-*/
+
 
 /* Responsive */
 @media only screen and (max-width: 768px) {

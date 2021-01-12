@@ -52,7 +52,7 @@ export default class HeaderCarousel extends Component {
             if (slide.dark) {
                 style = {
                     background: `
-                        radial-gradient(circle, rgba(0,0,0,0.6) 29%, rgba(0,0,0,0) 100%), 
+                        radial-gradient(circle, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0) 100%), 
                         url(${slide.image})`,
                     backgroundSize: "cover",
                     backgroundPosition: "center",
@@ -177,7 +177,7 @@ export default class HeaderCarousel extends Component {
                     {this.getLabels()}
 
                 </div>
-                <div className={styles.overlay}></div>
+                
             </div>
         )
     }
