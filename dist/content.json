@@ -1,0 +1,178 @@
+{
+  "nav": {
+    "title": "Frauenzimmer Dornbirn",
+    "links": [
+      { "label": "Home", "href": "hero" },
+      { "label": "Team", "href": "team" },
+      { "label": "Leistungen", "href": "services" },
+      { "label": "Kontakt", "href": "contact" }
+    ]
+  },
+  "hero": {
+    "notice": "",
+    "noticeActive": false,
+    "slides": [
+      {
+        "id": "1",
+        "title": "Frauenzimmer Dornbirn",
+        "maintext": "Ihre gynäkologische Fachpraxis in Dornbirn",
+        "subtext": "Frauenheilkunde & Geburtshilfe · Kassenärztliche Praxis",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/1e0jaczq7zwg8w84?key=slider",
+        "dark": true
+      },
+      {
+        "id": "2",
+        "title": "Frauenzimmer Dornbirn",
+        "maintext": "",
+        "subtext": "",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/khjol4pl034og044?key=slider",
+        "dark": false
+      },
+      {
+        "id": "3",
+        "title": "Frauenzimmer Dornbirn",
+        "maintext": "",
+        "subtext": "",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/eycr41nchncc0osw?key=slider",
+        "dark": false
+      },
+      {
+        "id": "4",
+        "title": "Frauenzimmer Dornbirn",
+        "maintext": "",
+        "subtext": "",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/oz4dwjkul5c8sc4g?key=slider",
+        "dark": false
+      },
+      {
+        "id": "5",
+        "title": "Frauenzimmer Dornbirn",
+        "maintext": "",
+        "subtext": "",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/aj0a6bybvjswk4kg?key=slider",
+        "dark": false
+      },
+      {
+        "id": "6",
+        "title": "Frauenzimmer Dornbirn",
+        "maintext": "",
+        "subtext": "",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/gq3jbc9xbps8s8g4?key=slider",
+        "dark": false
+      }
+    ]
+  },
+  "team": {
+    "title": "Unser Praxisteam für Sie",
+    "description": "Das Frauenzimmer Dornbirn ist eine gynäkologische Praxis von Frauen für Frauen. Bei uns betreuen Sie Frauenärztinnen, Hebammen und Arztassistentinnen. Zudem arbeiten wir mit einem Netzwerk aus Therapeutinnen und Ärztinnen anderer Fachrichtungen in Vorarlberg zusammen.",
+    "members": [
+      {
+        "id": "1",
+        "name": "Dr. Beate Riedmann",
+        "role": "Fachärztin für Gynäkologie und Geburtshilfe",
+        "description": "Österreichisches Kolposkopiediplom · Diploma in Mountain Medicine",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/64sl90ba50kk0so0?key=card"
+      },
+      {
+        "id": "2",
+        "name": "Dr. Sarah Oswald",
+        "role": "Fachärztin für Gynäkologie und Geburtshilfe",
+        "description": "Österreichisches Kolposkopiediplom · Ärztin für Allgemeinmedizin",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/6p4f30sofcw0gkkc?key=card"
+      },
+      {
+        "id": "3",
+        "name": "Andrea Felder",
+        "role": "Arztassistentin",
+        "description": "Andrea hat langjährige Erfahrung als Arztassistentin. Sie hat ein großes medizinisches Wissen und ist Expertin bei der Blutabnahme. Terminverwaltung und Ordinationsablauf werden von Andrea organisiert.",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/i3adecm9u2o0osk0?key=card"
+      },
+      {
+        "id": "4",
+        "name": "Pamela Diem",
+        "role": "Arztassistentin",
+        "description": "Pamela ist unsere Quereinsteigerin – sie bringt sehr viel administratives Wissen mit und hat sich die fachlichen medizinischen Qualifikationen rasch angeeignet. Sie behält den Überblick, egal wie viel los ist, und hat dabei immer ein Lächeln auf Lager.",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/58utc2rk20ow0kcc?key=card"
+      },
+      {
+        "id": "5",
+        "name": "Martina Metzler",
+        "role": "Arztassistentin",
+        "description": "Martina hat viele Jahre im kaufmännischen Bereich gearbeitet und ist jetzt mit Leib und Seele Arztassistentin. Sie lässt sich durch nichts aus der Ruhe bringen und hat tolle Ideen für die Organisation unserer Ordination.",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/jd22ip756bwow4sc?key=card"
+      }
+    ]
+  },
+  "services": {
+    "title": "Unser Leistungsangebot",
+    "description": "Von der Schwangerschaft über die Geburt bis zur gynäkologischen Vorsorge: In unserer kassenärztlichen Frauenarzt-Praxis in Dornbirn decken wir alle Leistungen rund um Ihre Frauengesundheit ab.",
+    "items": [
+      {
+        "id": "1",
+        "title": "Gynäkologische Vorsorgeuntersuchung",
+        "description": "Wenn Sie zu einer Kontroll- oder Vorsorgeuntersuchung kommen, erbringen wir folgende Leistungen: Gespräch, PAP-Abstrich (Krebsabstrich), vaginale Ultraschalluntersuchung und Brustuntersuchung. Bei Bedarf machen wir auch Sekretuntersuchungen, Bakterienabstriche oder Blutabnahmen.",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/tdfgjo8stcg80w4w?key=card"
+      },
+      {
+        "id": "2",
+        "title": "Schwangerschaftsbetreuung",
+        "description": "Wir führen in unserer Praxis alle im Mutter-Kind-Pass vorgeschriebenen Untersuchungen durch – das sind normalerweise fünf Untersuchungen. Auf Wunsch können Sie natürlich auch gern öfter zu uns kommen.",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/7kx1tq0i0s0s004g?key=card"
+      },
+      {
+        "id": "3",
+        "title": "Hebammen-Sprechstunde",
+        "description": "Im Mutter-Kind-Pass ist eine eigene Hebammen-Sprechstunde vorgesehen, die bei uns in der Ordination angeboten wird. Bei dieser Gelegenheit können Sie auch Ihre Hebamme für die Nachbetreuung im Wochenbett kennenlernen.",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/sshjmd3xuysk84k0?key=card"
+      },
+      {
+        "id": "4",
+        "title": "Mädchen-Sprechstunde",
+        "description": "Wir beraten junge Frauen zu allen Fragen rund um Zyklus und Verhütung. Wichtiger als die gynäkologische Untersuchung ist, im Vorfeld für eine optimale Verhütung zu sorgen. Der Erstbesuch ist auch ein guter Zeitpunkt, um über die HPV-Impfung zu sprechen.",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/8fe3vhmw9g08ks0c?key=card"
+      },
+      {
+        "id": "5",
+        "title": "Verhütungsberatung",
+        "description": "Wir beraten Sie gerne bei der Frage, welche Art der Verhütung für Sie die beste ist. Die Möglichkeiten sind: Pille, Minipille, Kupferspirale, Goldspirale, Hormonspirale (Mirena, Kyleena, Jaydess), Implanon, Drei-Monats-Spritze, Kondom oder natürliche Familienplanung (NFP).",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/tn22s8pskdw8wkkw?key=card"
+      },
+      {
+        "id": "6",
+        "title": "Kinderwunschberatung",
+        "description": "Wenn sich die ersehnte Schwangerschaft nicht einstellt, gibt es verschiedene Wege, um die Ursache zu finden. Erste Untersuchungen (Ultraschall, Hormonstatus, Abstriche) können wir in unserer Ordination durchführen.",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/sxww2ec8ji84swkw?key=card"
+      },
+      {
+        "id": "7",
+        "title": "Pränataldiagnostik",
+        "description": "Die Entscheidung für eine bestimmte Pränataldiagnostik ist nicht einfach. Wir beraten Sie gern zu den unterschiedlichen Testmethoden und unterstützen Sie bei der Auswahl einer geeigneten Einrichtung.",
+        "image": "https://api.riedmann.rocks/frauenzimmer/assets/sxww2ec8ji84swkw?key=card"
+      }
+    ]
+  },
+  "contact": {
+    "name": "Frauenzimmer Dornbirn",
+    "address": "Riedgasse 2, 3. Stock",
+    "city": "6850 Dornbirn",
+    "phone": "05572-424 054",
+    "fax": "",
+    "email": "hallo@frauenzimmerdornbirn.at",
+    "hours": [
+      {
+        "day": "Terminvereinbarung",
+        "time": "Mo–Fr 08:00–10:00 Uhr (Tel.) oder jederzeit per E-Mail"
+      },
+      {
+        "day": "Dr. Riedmann",
+        "time": "Di 08:00–12:00 u. 13:00–14:00, Mi–Fr 08:00–12:00"
+      },
+      {
+        "day": "Dr. Oswald",
+        "time": "Mo 08:00–13:00, Di 08:30–11:30, Mi 10:00–15:00"
+      },
+      { "day": "Kassen", "time": "Alle Krankenkassen und Privat" }
+    ],
+    "mapEmbed": "https://maps.google.com/maps?q=Riedgasse+2,+6850+Dornbirn,+Austria&t=&z=16&ie=UTF8&iwloc=&output=embed"
+  }
+}

@@ -15,16 +15,7 @@ import type {
 } from "../types/content";
 
 // ------------------------------------------------------------------ constants
-const ADMIN_PASSWORD =
-  (import.meta.env.VITE_ADMIN_PASSWORD as string | undefined) ?? "";
-
-type AdminSection =
-  | "nav"
-  | "hero"
-  | "team"
-  | "services"
-  | "contact"
-  | "settings";
+type AdminSection = "nav" | "hero" | "team" | "services" | "contact";
 
 const SECTIONS: { key: AdminSection; label: string }[] = [
   { key: "nav", label: "Navigation" },
@@ -32,7 +23,6 @@ const SECTIONS: { key: AdminSection; label: string }[] = [
   { key: "team", label: "Team" },
   { key: "services", label: "Leistungen" },
   { key: "contact", label: "Kontakt" },
-  { key: "settings", label: "⚙ JSONBin" },
 ];
 
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -420,101 +410,23 @@ function ContactEditor({
   );
 }
 
-// ----------------------------------------------------------------- settings
-
-function SettingsEditor({
-  binId,
-  masterKey,
-  onSave,
-}: {
-  binId: string;
-  masterKey: string;
-  onSave: (id: string, key: string) => void;
-}) {
-  const [id, setId] = useState(binId);
-  const [key, setKey] = useState(masterKey);
-  const [ok, setOk] = useState(false);
-
-  const save = () => {
-    onSave(id, key);
-    setOk(true);
-    setTimeout(() => setOk(false), 2000);
-  };
-
-  return (
-    <div>
-      <p className="adm-hint">
-        Registriere dich kostenlos auf{" "}
-        <a href="https://jsonbin.io" target="_blank" rel="noopener noreferrer">
-          jsonbin.io
-        </a>
-        , erstelle einen neuen Bin mit deiner <em>content.json</em>, und trage
-        Bin-ID sowie Master-Key hier ein. Danach können Änderungen direkt aus
-        diesem Admin veröffentlicht werden — ohne Redeploy, sofortige Wirkung.
-      </p>
-
-      {inp("Bin ID", id, setId, "64f0a1b2e3b0f5...")}
-      {inp("Master Key (X-Master-Key)", key, setKey, "$2b$10$...")}
-
-      {id && (
-        <div style={{ marginTop: "1.4rem" }}>
-          <p className="adm-sub">
-            Vercel — Environment Variable (einmalig setzen)
-          </p>
-          <code
-            style={{
-              display: "block",
-              background: "#f3f4f6",
-              padding: "0.6rem 0.8rem",
-              borderRadius: "6px",
-              fontSize: "0.82rem",
-              wordBreak: "break-all",
-            }}
-          >
-            VITE_CONTENT_URL = https://api.jsonbin.io/v3/b/{id}/latest
-          </code>
-          <p style={{ fontSize: "0.8rem", marginTop: "0.5rem", opacity: 0.65 }}>
-            In Vercel → Settings → Environment Variables eintragen, dann einmal
-            deployen. Danach lädt die Website immer live aus JSONBin.
-          </p>
-        </div>
-      )}
-
-      <button
-        className="adm-btn-primary"
-        style={{ marginTop: "1.4rem" }}
-        onClick={save}
-      >
-        {ok ? "✓ Gespeichert" : "Einstellungen speichern"}
-      </button>
-    </div>
-  );
-}
-
 // ------------------------------------------------------------------ main Admin
 
 export default function Admin() {
-  const [authed, setAuthed] = useState(false);
+  const [authed, setAuthed] = useState(
+    () => !!sessionStorage.getItem("admin-token"),
+  );
   const [pw, setPw] = useState("");
   const [pwError, setPwError] = useState("");
   const [content, setContent] = useState<SiteContent>(EMPTY);
   const [section, setSection] = useState<AdminSection>("hero");
   const [saved, setSaved] = useState(false);
-  const [binId, setBinId] = useState(
-    () => (import.meta.env.VITE_JSONBIN_ID as string | undefined) ?? "",
-  );
-  const [masterKey, setMasterKey] = useState(
-    () => (import.meta.env.VITE_JSONBIN_KEY as string | undefined) ?? "",
-  );
   const [publishing, setPublishing] = useState(false);
   const [pubOk, setPubOk] = useState(false);
   const [pubErr, setPubErr] = useState(false);
 
-  const fetchContent = (id = binId, key = masterKey) => {
-    const url = id
-      ? `https://api.jsonbin.io/v3/b/${id}/latest`
-      : "/content.json";
-    fetch(url, { headers: key ? { "X-Master-Key": key } : {} })
+  const fetchContent = () => {
+    fetch("/api/content")
       .then((r) => r.json())
       .then((d: unknown) => {
         const c = (d as { record?: SiteContent }).record ?? (d as SiteContent);
@@ -523,13 +435,28 @@ export default function Admin() {
       .catch(() => setContent(EMPTY));
   };
 
-  const login = () => {
-    if (pw === ADMIN_PASSWORD) {
+  React.useEffect(() => {
+    if (authed) fetchContent();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const login = async () => {
+    try {
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: pw }),
+      });
+      if (!res.ok) {
+        setPwError("Falsches Passwort.");
+        return;
+      }
+      const { token } = (await res.json()) as { token: string };
+      sessionStorage.setItem("admin-token", token);
       setAuthed(true);
       setPwError("");
       fetchContent();
-    } else {
-      setPwError("Falsches Passwort.");
+    } catch {
+      setPwError("Verbindungsfehler.");
     }
   };
 
@@ -557,17 +484,14 @@ export default function Admin() {
   };
 
   const publish = async () => {
-    if (!binId || !masterKey) {
-      setSection("settings");
-      return;
-    }
     setPublishing(true);
     try {
-      const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}`, {
-        method: "PUT",
+      const token = sessionStorage.getItem("admin-token") ?? "";
+      const res = await fetch("/api/publish", {
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-Master-Key": masterKey,
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(content),
       });
@@ -600,11 +524,11 @@ export default function Admin() {
               type="password"
               value={pw}
               onChange={(e) => setPw(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && login()}
+              onKeyDown={(e) => e.key === "Enter" && void login()}
             />
           </label>
           {pwError && <p className="adm-error">{pwError}</p>}
-          <button className="adm-btn-primary" onClick={login}>
+          <button className="adm-btn-primary" onClick={() => void login()}>
             Anmelden
           </button>
         </div>
@@ -628,15 +552,13 @@ export default function Admin() {
           <button className="adm-btn-secondary" onClick={save}>
             Speichern
           </button>
-          {binId && masterKey && (
-            <button
-              className="adm-btn-primary"
-              onClick={() => void publish()}
-              disabled={publishing}
-            >
-              {publishing ? "…" : "↑ Veröffentlichen"}
-            </button>
-          )}
+          <button
+            className="adm-btn-primary"
+            onClick={() => void publish()}
+            disabled={publishing}
+          >
+            {publishing ? "…" : "↑ Veröffentlichen"}
+          </button>
           <button className="adm-btn-secondary" onClick={exportJson}>
             ↓ JSON
           </button>
@@ -663,13 +585,10 @@ export default function Admin() {
         </nav>
 
         <main className="adm-main">
-          {section !== "settings" && (
-            <p className="adm-hint">
-              {binId && masterKey
-                ? 'Speichern, dann "↑ Veröffentlichen" für sofortige Live-Wirkung ohne Redeploy.'
-                : 'Tipp: JSONBin.io unter "⚙ JSONBin" einrichten — dann direkt aus dem Admin veröffentlichen.'}
-            </p>
-          )}
+          <p className="adm-hint">
+            Speichern, dann "↑ Veröffentlichen" für sofortige Live-Wirkung ohne
+            Redeploy.
+          </p>
 
           {section === "nav" && (
             <NavEditor data={content.nav} onChange={update("nav")} />
@@ -690,16 +609,6 @@ export default function Admin() {
             <ContactEditor
               data={content.contact}
               onChange={update("contact")}
-            />
-          )}
-          {section === "settings" && (
-            <SettingsEditor
-              binId={binId}
-              masterKey={masterKey}
-              onSave={(id, key) => {
-                setBinId(id);
-                setMasterKey(key);
-              }}
             />
           )}
         </main>

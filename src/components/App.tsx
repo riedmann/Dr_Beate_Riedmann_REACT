@@ -12,31 +12,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Content URL priority:
-    //   1. VITE_CONTENT_URL build-time env var (set in Vercel for production)
-    //   2. JSONBin ID stored by the admin panel in localStorage — works for local testing
-    //      without having to set any env var
-    //   3. /content.json static fallback
-    const envUrl =
-      (import.meta.env.VITE_CONTENT_URL as string | undefined) ?? "";
-    const binId = (import.meta.env.VITE_JSONBIN_ID as string | undefined) || "";
-    const masterKey =
-      (import.meta.env.VITE_JSONBIN_KEY as string | undefined) || "";
-
-    console.log(
-      `Loading content from ${envUrl || (binId ? `JSONBin ${binId}` : "/content.json")}`,
-    );
-    console.log("master key", masterKey);
-    const url =
-      envUrl ||
-      (binId ? `https://api.jsonbin.io/v3/b/${binId}/latest` : "/content.json");
-
-    // Private JSONBin bins require the X-Master-Key header even for GET requests.
-    const init: RequestInit = masterKey
-      ? { headers: { "X-Master-Key": masterKey } }
-      : {};
-
-    fetch(url, init)
+    fetch("/api/content")
       .then((r) => r.json())
       .then((raw: unknown) => {
         const typed = raw as { record?: SiteContent; success?: boolean };
