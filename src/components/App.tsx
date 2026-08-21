@@ -7,14 +7,20 @@ import Team from "./Team";
 import Services from "./Services";
 import Contact from "./Contact";
 
+// VITE_CONTENT_URL can point to a JSONBin.io bin URL for live updates without redeploy.
+// JSONBin wraps data as { record: SiteContent }; a local /content.json is returned directly.
+const CONTENT_URL: string = import.meta.env.VITE_CONTENT_URL ?? "/content.json";
+
 export default function App() {
   const [content, setContent] = useState<SiteContent | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/content.json")
+    fetch(CONTENT_URL)
       .then((r) => r.json())
-      .then((data: SiteContent) => {
+      .then((raw: unknown) => {
+        const data =
+          (raw as { record?: SiteContent }).record ?? (raw as SiteContent);
         setContent(data);
         setLoading(false);
       })
