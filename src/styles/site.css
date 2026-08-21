@@ -1,14 +1,14 @@
 :root {
-  --color-primary: #00675d;
-  --color-primary-dark: #004d45;
-  --color-dark: #2d3748;
-  --color-gray: #718096;
-  --color-light-gray: #f7fafc;
+  --color-primary: #7a8f78;
+  --color-primary-dark: #617560;
+  --color-dark: #3a3530;
+  --color-gray: #8a8078;
+  --color-light-gray: #f5f3f0;
   --color-white: #ffffff;
-  --color-section-dark: #3d3a3b;
+  --color-section-dark: #3a3530;
   --font-family: "Montserrat", sans-serif;
   --transition: all 0.3s ease;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   --border-radius: 8px;
 }
 
@@ -447,7 +447,7 @@ body {
 
 /* ---- FOOTER ---- */
 .site-footer {
-  background: #1a1a2e;
+  background: #3a3530;
   color: rgba(255, 255, 255, 0.55);
   text-align: center;
   padding: 2rem;
