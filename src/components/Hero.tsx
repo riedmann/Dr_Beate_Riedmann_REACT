@@ -1,17 +1,22 @@
 import React, { useState, useEffect } from "react";
+import type { Slide } from "../types/content";
 
-export default function Hero({ slides }) {
+interface Props {
+  slides: Slide[];
+}
+
+export default function Hero({ slides }: Props) {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    if (!slides || slides.length <= 1) return;
+    if (slides.length <= 1) return;
     const timer = setInterval(() => {
       setCurrent((i) => (i + 1) % slides.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [slides.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [slides.length]);
 
-  if (!slides || slides.length === 0) {
+  if (slides.length === 0) {
     return (
       <section id="hero" className="site-hero">
         <div className="site-hero-content">
@@ -27,7 +32,7 @@ export default function Hero({ slides }) {
     "linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0) 65%)";
   const fullOverlay = "linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.35))";
 
-  const bgStyle = slide.image
+  const bgStyle: React.CSSProperties = slide.image
     ? {
         backgroundImage: slide.dark
           ? `${fullOverlay}, ${topGradient}, url(${slide.image})`
@@ -39,12 +44,11 @@ export default function Hero({ slides }) {
 
   return (
     <section id="hero" className="site-hero">
-      {/* Keyed background div — React unmounts/remounts it on slide change,
-          triggering the CSS fade-in animation */}
+      {/* Keyed so React remounts it on slide change → triggers CSS fade-in */}
       <div key={current} className="site-hero-bg" style={bgStyle} />
 
       <div className="site-hero-content">
-        <h1 className="site-hero-title">{slide.title}</h1>
+        {slide.title && <h1 className="site-hero-title">{slide.title}</h1>}
         {slide.maintext && (
           <p className="site-hero-maintext">{slide.maintext}</p>
         )}

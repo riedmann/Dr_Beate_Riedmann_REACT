@@ -1,14 +1,14 @@
 import React from "react";
+import type { ContactContent } from "../types/content";
 
-export default function Contact({ content }) {
-  if (!content) return null;
-
+export default function Contact({ content }: { content: ContactContent }) {
   return (
     <section id="contact" className="site-section site-section-teal">
       <div className="site-container">
         <h2 className="site-section-title">{content.name}</h2>
 
         <div className="site-contact-grid">
+          {/* Info column */}
           <div className="site-contact-info">
             {(content.address || content.city) && (
               <div className="site-contact-item">
@@ -45,7 +45,7 @@ export default function Contact({ content }) {
               </div>
             )}
 
-            {content.hours && content.hours.length > 0 && (
+            {content.hours.length > 0 && (
               <div className="site-contact-item">
                 <strong>Öffnungszeiten</strong>
                 <table className="site-hours-table">
@@ -62,6 +62,7 @@ export default function Contact({ content }) {
             )}
           </div>
 
+          {/* Map column */}
           <div>
             {content.mapEmbed ? (
               <div className="site-contact-map">
@@ -76,12 +77,8 @@ export default function Contact({ content }) {
             ) : (
               <div className="site-contact-map-placeholder">
                 <p>
-                  {content.address && (
-                    <>
-                      {content.address}
-                      <br />
-                    </>
-                  )}
+                  {content.address}
+                  <br />
                   {content.city}
                 </p>
               </div>

@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from "react";
+import type { NavContent } from "../types/content";
 
-export default function Navbar({ content }) {
+interface Props {
+  content: NavContent;
+}
+
+export default function Navbar({ content }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -10,14 +15,11 @@ export default function Navbar({ content }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollTo = (e, href) => {
+  const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMenuOpen(false);
-    const el = document.getElementById(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(href)?.scrollIntoView({ behavior: "smooth" });
   };
-
-  if (!content) return null;
 
   return (
     <nav className={`site-navbar${scrolled ? " scrolled" : ""}`}>
@@ -25,7 +27,7 @@ export default function Navbar({ content }) {
 
       <button
         className="site-navbar-toggle"
-        onClick={() => setMenuOpen(!menuOpen)}
+        onClick={() => setMenuOpen((o) => !o)}
         aria-label="Menü öffnen"
       >
         {menuOpen ? "✕" : "☰"}

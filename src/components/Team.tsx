@@ -1,6 +1,7 @@
 import React from "react";
+import type { TeamContent, TeamMember } from "../types/content";
 
-function TeamCard({ member }) {
+function TeamCard({ member }: { member: TeamMember }) {
   return (
     <div className="site-card">
       {member.image ? (
@@ -26,8 +27,7 @@ function TeamCard({ member }) {
   );
 }
 
-export default function Team({ content }) {
-  if (!content) return null;
+export default function Team({ content }: { content: TeamContent }) {
   return (
     <section id="team" className="site-section site-section-dark">
       <div className="site-container">

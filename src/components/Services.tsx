@@ -1,6 +1,7 @@
 import React from "react";
+import type { ServicesContent, ServiceItem } from "../types/content";
 
-function ServiceCard({ item }) {
+function ServiceCard({ item }: { item: ServiceItem }) {
   if (item.image) {
     return (
       <div className="site-service-card">
@@ -25,8 +26,7 @@ function ServiceCard({ item }) {
   );
 }
 
-export default function Services({ content }) {
-  if (!content) return null;
+export default function Services({ content }: { content: ServicesContent }) {
   return (
     <section id="services" className="site-section site-section-light">
       <div className="site-container">
