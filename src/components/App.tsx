@@ -62,7 +62,11 @@ export default function App() {
   return (
     <div>
       <Navbar content={content.nav} />
-      <Hero slides={content.hero.slides} />
+      <Hero
+        slides={content.hero.slides}
+        notice={content.hero.notice}
+        noticeActive={content.hero.noticeActive}
+      />
       <Team content={content.team} />
       <Services content={content.services} />
       <Contact content={content.contact} />

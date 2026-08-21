@@ -9,6 +9,8 @@
     ]
   },
   "hero": {
+    "notice": "",
+    "noticeActive": false,
     "slides": [
       {
         "id": "1",

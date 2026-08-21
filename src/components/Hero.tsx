@@ -3,9 +3,11 @@ import type { Slide } from "../types/content";
 
 interface Props {
   slides: Slide[];
+  notice?: string;
+  noticeActive?: boolean;
 }
 
-export default function Hero({ slides }: Props) {
+export default function Hero({ slides, notice, noticeActive }: Props) {
   const [current, setCurrent] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
 
@@ -64,11 +66,17 @@ export default function Hero({ slides }: Props) {
       />
 
       <div className="site-hero-content">
-        {slide.title && <h1 className="site-hero-title">{slide.title}</h1>}
-        {slide.maintext && (
-          <p className="site-hero-maintext">{slide.maintext}</p>
+        {noticeActive && notice ? (
+          <p className="site-hero-notice-center">{notice}</p>
+        ) : (
+          <>
+            {slide.title && <h1 className="site-hero-title">{slide.title}</h1>}
+            {slide.maintext && (
+              <p className="site-hero-maintext">{slide.maintext}</p>
+            )}
+            {slide.subtext && <p className="site-hero-subtext">{slide.subtext}</p>}
+          </>
         )}
-        {slide.subtext && <p className="site-hero-subtext">{slide.subtext}</p>}
       </div>
 
       {slides.length > 1 && (

@@ -23,6 +23,8 @@ export interface Slide {
 
 export interface HeroContent {
   slides: Slide[];
+  notice?: string;
+  noticeActive?: boolean;
 }
 
 // ---- Team ------------------------------------------------------

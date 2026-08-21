@@ -50,6 +50,8 @@ const EMPTY: SiteContent = {
         dark: true,
       },
     ],
+    notice: "",
+    noticeActive: false,
   },
   team: { title: "Unser Team", description: "", members: [] },
   services: { title: "Leistungen", description: "", items: [] },
@@ -186,6 +188,28 @@ function HeroEditor({
 
   return (
     <div>
+      <div className="adm-card">
+        <div className="adm-card-header">
+          <strong>Hinweis (erscheint auf allen Slides)</strong>
+          <label className="adm-label adm-check" style={{ margin: 0 }}>
+            <input
+              type="checkbox"
+              checked={data.noticeActive ?? false}
+              onChange={(e) =>
+                onChange({ ...data, noticeActive: e.target.checked })
+              }
+            />
+            &nbsp;Anzeigen
+          </label>
+        </div>
+        {inp(
+          "Hinweis-Text",
+          data.notice ?? "",
+          (v) => onChange({ ...data, notice: v }),
+          "z.B. Urlaub vom 1.–15. August",
+        )}
+      </div>
+
       {data.slides.map((s, i) => (
         <div key={s.id} className="adm-card">
           <div className="adm-card-header">
