@@ -15,12 +15,12 @@ import type {
 } from "../types/content";
 
 // ------------------------------------------------------------------ constants
-const ADMIN_PASSWORD = "praxis2024";
+const ADMIN_PASSWORD =
+  (import.meta.env.VITE_ADMIN_PASSWORD as string | undefined) ?? "";
 const DRAFT_KEY = "drbeate_site_draft";
 const AUTH_KEY = "drbeate_admin_auth";
-const JSONBIN_ID_KEY = "6a881c79da38895dfeff0e00";
-const JSONBIN_KEY_KEY =
-  "$2b$10$nYETENQsmsB9N5V46VhiXuee/pIiwCgPbGFD0UrnPyV3Qc3RBMSSG";
+const JSONBIN_ID_KEY = "drbeate_jsonbin_id";
+const JSONBIN_KEY_KEY = "drbeate_jsonbin_key";
 
 type AdminSection =
   | "nav"
@@ -483,10 +483,16 @@ export default function Admin() {
   const [section, setSection] = useState<AdminSection>("hero");
   const [saved, setSaved] = useState(false);
   const [binId, setBinId] = useState(
-    () => localStorage.getItem(JSONBIN_ID_KEY) ?? "",
+    () =>
+      localStorage.getItem(JSONBIN_ID_KEY) ||
+      (import.meta.env.VITE_JSONBIN_ID as string | undefined) ||
+      "",
   );
   const [masterKey, setMasterKey] = useState(
-    () => localStorage.getItem(JSONBIN_KEY_KEY) ?? "",
+    () =>
+      localStorage.getItem(JSONBIN_KEY_KEY) ||
+      (import.meta.env.VITE_JSONBIN_KEY as string | undefined) ||
+      "",
   );
   const [publishing, setPublishing] = useState(false);
   const [pubOk, setPubOk] = useState(false);
@@ -506,8 +512,14 @@ export default function Admin() {
         }
       } else {
         // load live content as starting point
-        const id = localStorage.getItem(JSONBIN_ID_KEY) ?? "";
-        const key = localStorage.getItem(JSONBIN_KEY_KEY) ?? "";
+        const id =
+          localStorage.getItem(JSONBIN_ID_KEY) ||
+          (import.meta.env.VITE_JSONBIN_ID as string | undefined) ||
+          "";
+        const key =
+          localStorage.getItem(JSONBIN_KEY_KEY) ||
+          (import.meta.env.VITE_JSONBIN_KEY as string | undefined) ||
+          "";
         const url = id
           ? `https://api.jsonbin.io/v3/b/${id}/latest`
           : "/content.json";

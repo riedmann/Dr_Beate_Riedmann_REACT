@@ -7,20 +7,43 @@ import Team from "./Team";
 import Services from "./Services";
 import Contact from "./Contact";
 
-// VITE_CONTENT_URL can point to a JSONBin.io bin URL for live updates without redeploy.
-// JSONBin wraps data as { record: SiteContent }; a local /content.json is returned directly.
-const CONTENT_URL: string = import.meta.env.VITE_CONTENT_URL ?? "/content.json";
-
 export default function App() {
   const [content, setContent] = useState<SiteContent | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(CONTENT_URL)
+    // Content URL priority:
+    //   1. VITE_CONTENT_URL build-time env var (set in Vercel for production)
+    //   2. JSONBin ID stored by the admin panel in localStorage — works for local testing
+    //      without having to set any env var
+    //   3. /content.json static fallback
+    const envUrl =
+      (import.meta.env.VITE_CONTENT_URL as string | undefined) ?? "";
+    const binId = (import.meta.env.VITE_JSONBIN_ID as string | undefined) || "";
+    const masterKey =
+      (import.meta.env.VITE_JSONBIN_KEY as string | undefined) || "";
+
+    console.log(
+      `Loading content from ${envUrl || (binId ? `JSONBin ${binId}` : "/content.json")}`,
+    );
+    console.log("master key", masterKey);
+    const url =
+      envUrl ||
+      (binId ? `https://api.jsonbin.io/v3/b/${binId}/latest` : "/content.json");
+
+    // Private JSONBin bins require the X-Master-Key header even for GET requests.
+    const init: RequestInit = masterKey
+      ? { headers: { "X-Master-Key": masterKey } }
+      : {};
+
+    fetch(url, init)
       .then((r) => r.json())
       .then((raw: unknown) => {
-        const data =
-          (raw as { record?: SiteContent }).record ?? (raw as SiteContent);
+        const typed = raw as { record?: SiteContent; success?: boolean };
+        // JSONBin returns { success: false, message: "..." } on auth errors
+        if (typed.success === false) throw new Error("JSONBin auth error");
+        // JSONBin wraps the payload in { record: ... }; local JSON is unwrapped
+        const data = typed.record ?? (raw as SiteContent);
         setContent(data);
         setLoading(false);
       })
