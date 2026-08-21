@@ -1,17 +1,18 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
-import { Route,  BrowserRouter as Router } from 'react-router-dom';
+import React from "react";
+import ReactDOM from "react-dom";
+import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
 
-import Impressum from './components/Impressum';
-import Loader from './Loader';
+import App from "./components/App";
+import Admin from "./admin/Admin";
+import Impressum from "./components/Impressum";
 
-const routing = (
+ReactDOM.render(
   <Router>
-    <div>
-      <Route exact  path="/" component={Loader } />
+    <Switch>
+      <Route exact path="/" component={App} />
+      <Route path="/admin" component={Admin} />
       <Route path="/impressum" component={Impressum} />
-      
-    </div>
-  </Router>
-)
-ReactDOM.render(routing, document.getElementById('root'))
+    </Switch>
+  </Router>,
+  document.getElementById("root"),
+);

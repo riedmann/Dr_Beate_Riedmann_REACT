@@ -11,6 +11,7 @@
        url('./fonts/montserrat-v25-latin-100.ttf') format('truetype'), /* Safari, Android, iOS */
        url('./fonts/montserrat-v25-latin-100.svg#Montserrat') format('svg'); /* Legacy iOS */
 }
+
 /* montserrat-200 - latin */
 @font-face {
   font-family: 'Montserrat';
