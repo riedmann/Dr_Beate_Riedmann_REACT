@@ -7,14 +7,31 @@ interface Props {
 
 export default function Hero({ slides }: Props) {
   const [current, setCurrent] = useState(0);
+  const [prev, setPrev] = useState<number | null>(null);
 
   useEffect(() => {
     if (slides.length <= 1) return;
     const timer = setInterval(() => {
-      setCurrent((i) => (i + 1) % slides.length);
+      setCurrent((i) => {
+        setPrev(i);
+        return (i + 1) % slides.length;
+      });
     }, 5000);
     return () => clearInterval(timer);
   }, [slides.length]);
+
+  const topGradient =
+    "linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0) 65%)";
+  const fullOverlay = "linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.35))";
+
+  const bgStyleFor = (slide: Slide): React.CSSProperties =>
+    slide.image
+      ? {
+          backgroundImage: slide.dark
+            ? `${fullOverlay}, ${topGradient}, url(${slide.image})`
+            : `${topGradient}, url(${slide.image})`,
+        }
+      : {};
 
   if (slides.length === 0) {
     return (
@@ -26,26 +43,25 @@ export default function Hero({ slides }: Props) {
     );
   }
 
+  const goTo = (idx: number) => {
+    setPrev(current);
+    setCurrent(idx);
+  };
+
   const slide = slides[current];
-
-  const topGradient =
-    "linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0) 65%)";
-  const fullOverlay = "linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.35))";
-
-  const bgStyle: React.CSSProperties = slide.image
-    ? {
-        backgroundImage: slide.dark
-          ? `${fullOverlay}, ${topGradient}, url(${slide.image})`
-          : `${topGradient}, url(${slide.image})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }
-    : {};
 
   return (
     <section id="hero" className="site-hero">
-      {/* Keyed so React remounts it on slide change → triggers CSS fade-in */}
-      <div key={current} className="site-hero-bg" style={bgStyle} />
+      {/* Previous slide — stays fully opaque as the outgoing underlay */}
+      {prev !== null && (
+        <div className="site-hero-bg" style={bgStyleFor(slides[prev])} />
+      )}
+      {/* Current slide — keyed so React remounts it, re-triggering the fade-in */}
+      <div
+        key={current}
+        className="site-hero-bg site-hero-bg--active"
+        style={bgStyleFor(slides[current])}
+      />
 
       <div className="site-hero-content">
         {slide.title && <h1 className="site-hero-title">{slide.title}</h1>}
@@ -61,7 +77,7 @@ export default function Hero({ slides }: Props) {
             <button
               key={i}
               className={`site-hero-dot${i === current ? " active" : ""}`}
-              onClick={() => setCurrent(i)}
+              onClick={() => goTo(i)}
               aria-label={`Slide ${i + 1}`}
             />
           ))}
