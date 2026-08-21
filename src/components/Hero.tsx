@@ -74,7 +74,9 @@ export default function Hero({ slides, notice, noticeActive }: Props) {
             {slide.maintext && (
               <p className="site-hero-maintext">{slide.maintext}</p>
             )}
-            {slide.subtext && <p className="site-hero-subtext">{slide.subtext}</p>}
+            {slide.subtext && (
+              <p className="site-hero-subtext">{slide.subtext}</p>
+            )}
           </>
         )}
       </div>
