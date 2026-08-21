@@ -244,6 +244,17 @@
   margin-top: 0.25rem;
 }
 
+/* ---- Image input row (URL field + upload button side-by-side) ---- */
+.adm-img-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.adm-img-row .adm-input {
+  flex: 1;
+}
+
 /* ---- Inline row (opening hours / nav links) ---- */
 .adm-row {
   display: grid;

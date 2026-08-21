@@ -77,6 +77,88 @@ function inp(
   );
 }
 
+function ImgInp({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const [uploading, setUploading] = React.useState(false);
+  const fileRef = React.useRef<HTMLInputElement>(null);
+
+  const upload = async (file: File) => {
+    setUploading(true);
+    try {
+      const token = sessionStorage.getItem("admin-token") ?? "";
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": file.type,
+          "x-filename": file.name,
+        },
+        body: file,
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const { url } = (await res.json()) as { url: string };
+      onChange(url);
+    } catch {
+      alert("Upload fehlgeschlagen.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <label className="adm-label">
+      {label}
+      <div className="adm-img-row">
+        <input
+          className="adm-input"
+          value={value}
+          placeholder="https://…"
+          onChange={(e) => onChange(e.target.value)}
+        />
+        <button
+          type="button"
+          className="adm-btn-secondary"
+          style={{ whiteSpace: "nowrap" }}
+          disabled={uploading}
+          onClick={() => fileRef.current?.click()}
+        >
+          {uploading ? "…" : "↑ Hochladen"}
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/*"
+          style={{ display: "none" }}
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) void upload(f);
+            e.target.value = "";
+          }}
+        />
+      </div>
+      {value && (
+        <img
+          src={value}
+          alt=""
+          style={{
+            marginTop: "0.4rem",
+            maxHeight: "80px",
+            borderRadius: "4px",
+            objectFit: "cover",
+          }}
+        />
+      )}
+    </label>
+  );
+}
+
 function area(label: string, value: string, onChange: (v: string) => void) {
   return (
     <label className="adm-label">
@@ -211,12 +293,11 @@ function HeroEditor({
           {inp("Titel", s.title, (v) => updateSlide(i, "title", v))}
           {inp("Haupttext", s.maintext, (v) => updateSlide(i, "maintext", v))}
           {inp("Untertext", s.subtext, (v) => updateSlide(i, "subtext", v))}
-          {inp(
-            "Bild-URL",
-            s.image,
-            (v) => updateSlide(i, "image", v),
-            "https://…",
-          )}
+          <ImgInp
+            label="Bild-URL"
+            value={s.image}
+            onChange={(v) => updateSlide(i, "image", v)}
+          />
           <label className="adm-label adm-check">
             <input
               type="checkbox"
@@ -280,12 +361,11 @@ function TeamEditor({
           {area("Beschreibung", m.description, (v) =>
             updateMember(i, "description", v),
           )}
-          {inp(
-            "Bild-URL",
-            m.image,
-            (v) => updateMember(i, "image", v),
-            "https://…",
-          )}
+          <ImgInp
+            label="Bild-URL"
+            value={m.image}
+            onChange={(v) => updateMember(i, "image", v)}
+          />
         </div>
       ))}
       <button className="adm-btn-add" onClick={addMember}>
@@ -340,12 +420,11 @@ function ServicesEditor({
           {area("Beschreibung", it.description, (v) =>
             updateItem(i, "description", v),
           )}
-          {inp(
-            "Bild-URL",
-            it.image,
-            (v) => updateItem(i, "image", v),
-            "https://…",
-          )}
+          <ImgInp
+            label="Bild-URL"
+            value={it.image}
+            onChange={(v) => updateItem(i, "image", v)}
+          />
         </div>
       ))}
       <button className="adm-btn-add" onClick={addItem}>
