@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState } from "react";
 import "./admin.css";
 import type {
   SiteContent,
@@ -17,10 +17,6 @@ import type {
 // ------------------------------------------------------------------ constants
 const ADMIN_PASSWORD =
   (import.meta.env.VITE_ADMIN_PASSWORD as string | undefined) ?? "";
-const DRAFT_KEY = "drbeate_site_draft";
-const AUTH_KEY = "drbeate_admin_auth";
-const JSONBIN_ID_KEY = "drbeate_jsonbin_id";
-const JSONBIN_KEY_KEY = "drbeate_jsonbin_key";
 
 type AdminSection =
   | "nav"
@@ -416,8 +412,6 @@ function SettingsEditor({
   const [ok, setOk] = useState(false);
 
   const save = () => {
-    localStorage.setItem(JSONBIN_ID_KEY, id);
-    localStorage.setItem(JSONBIN_KEY_KEY, key);
     onSave(id, key);
     setOk(true);
     setTimeout(() => setOk(false), 2000);
@@ -483,74 +477,39 @@ export default function Admin() {
   const [section, setSection] = useState<AdminSection>("hero");
   const [saved, setSaved] = useState(false);
   const [binId, setBinId] = useState(
-    () =>
-      localStorage.getItem(JSONBIN_ID_KEY) ||
-      (import.meta.env.VITE_JSONBIN_ID as string | undefined) ||
-      "",
+    () => (import.meta.env.VITE_JSONBIN_ID as string | undefined) ?? "",
   );
   const [masterKey, setMasterKey] = useState(
-    () =>
-      localStorage.getItem(JSONBIN_KEY_KEY) ||
-      (import.meta.env.VITE_JSONBIN_KEY as string | undefined) ||
-      "",
+    () => (import.meta.env.VITE_JSONBIN_KEY as string | undefined) ?? "",
   );
   const [publishing, setPublishing] = useState(false);
   const [pubOk, setPubOk] = useState(false);
   const [pubErr, setPubErr] = useState(false);
 
-  // Load draft and auth on mount
-  const loadDraft = useCallback(() => {
-    const isAuthed = sessionStorage.getItem(AUTH_KEY) === "1";
-    setAuthed(isAuthed);
-    if (isAuthed) {
-      const raw = localStorage.getItem(DRAFT_KEY);
-      if (raw) {
-        try {
-          setContent(JSON.parse(raw) as SiteContent);
-        } catch {
-          setContent(EMPTY);
-        }
-      } else {
-        // load live content as starting point
-        const id =
-          localStorage.getItem(JSONBIN_ID_KEY) ||
-          (import.meta.env.VITE_JSONBIN_ID as string | undefined) ||
-          "";
-        const key =
-          localStorage.getItem(JSONBIN_KEY_KEY) ||
-          (import.meta.env.VITE_JSONBIN_KEY as string | undefined) ||
-          "";
-        const url = id
-          ? `https://api.jsonbin.io/v3/b/${id}/latest`
-          : "/content.json";
-        fetch(url, { headers: key ? { "X-Master-Key": key } : {} })
-          .then((r) => r.json())
-          .then((d: unknown) => {
-            const c =
-              (d as { record?: SiteContent }).record ?? (d as SiteContent);
-            setContent(c);
-          })
-          .catch(() => setContent(EMPTY));
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    loadDraft();
-  }, [loadDraft]);
+  const fetchContent = (id = binId, key = masterKey) => {
+    const url = id
+      ? `https://api.jsonbin.io/v3/b/${id}/latest`
+      : "/content.json";
+    fetch(url, { headers: key ? { "X-Master-Key": key } : {} })
+      .then((r) => r.json())
+      .then((d: unknown) => {
+        const c = (d as { record?: SiteContent }).record ?? (d as SiteContent);
+        setContent(c);
+      })
+      .catch(() => setContent(EMPTY));
+  };
 
   const login = () => {
     if (pw === ADMIN_PASSWORD) {
-      sessionStorage.setItem(AUTH_KEY, "1");
+      setAuthed(true);
       setPwError("");
-      loadDraft();
+      fetchContent();
     } else {
       setPwError("Falsches Passwort.");
     }
   };
 
   const save = () => {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(content));
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
   };
@@ -568,19 +527,8 @@ export default function Admin() {
   };
 
   const resetDraft = () => {
-    if (window.confirm("Entwurf verwerfen und live Inhalt neu laden?")) {
-      localStorage.removeItem(DRAFT_KEY);
-      const url = binId
-        ? `https://api.jsonbin.io/v3/b/${binId}/latest`
-        : "/content.json";
-      fetch(url, { headers: masterKey ? { "X-Master-Key": masterKey } : {} })
-        .then((r) => r.json())
-        .then((d: unknown) => {
-          const c =
-            (d as { record?: SiteContent }).record ?? (d as SiteContent);
-          setContent(c);
-        })
-        .catch(() => setContent(EMPTY));
+    if (window.confirm("Inhalt neu laden?")) {
+      fetchContent();
     }
   };
 
