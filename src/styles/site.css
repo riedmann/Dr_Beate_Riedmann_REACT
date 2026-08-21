@@ -6,7 +6,8 @@
   --color-light-gray: #f5f3f0;
   --color-white: #ffffff;
   --color-section-dark: #3a3530;
-  --font-family: "Montserrat", sans-serif;
+  --font-family: "Jost", "Segoe UI", system-ui, sans-serif;
+  --font-family-heading: "Cormorant Garamond", Georgia, serif;
   --transition: all 0.3s ease;
   --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   --border-radius: 8px;
@@ -55,10 +56,12 @@ body {
 }
 
 .site-navbar-brand {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: white;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-family: var(--font-family-heading);
   letter-spacing: 0.5px;
+  color: white;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
 }
 
@@ -149,8 +152,10 @@ body {
 }
 
 .site-hero-title {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 700;
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 600;
+  font-family: var(--font-family-heading);
+
   color: white;
   margin-bottom: 1rem;
   letter-spacing: -0.5px;
@@ -241,8 +246,9 @@ body {
 }
 
 .site-section-title {
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
-  font-weight: 700;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 600;
+  font-family: var(--font-family-heading);
   text-align: center;
   margin-bottom: 1rem;
 }
@@ -312,7 +318,6 @@ body {
   font-size: 0.85rem;
   opacity: 0.7;
   margin-bottom: 0.75rem;
-  font-style: italic;
 }
 
 .site-card-text {
