@@ -51,6 +51,7 @@ body {
 .site-navbar.scrolled .site-navbar-brand,
 .site-navbar.scrolled .site-navbar-links a {
   color: var(--color-dark);
+  text-shadow: none;
 }
 
 .site-navbar-brand {
@@ -58,6 +59,7 @@ body {
   font-weight: 700;
   color: white;
   letter-spacing: 0.5px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
 }
 
 .site-navbar-links {
@@ -74,6 +76,7 @@ body {
   letter-spacing: 0.5px;
   transition: var(--transition);
   opacity: 0.9;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
 
 .site-navbar-links a:hover {
@@ -109,16 +112,34 @@ body {
   justify-content: center;
   text-align: center;
   position: relative;
+  overflow: hidden;
   padding: 2rem;
-  background: linear-gradient(
-    135deg,
-    var(--color-primary) 0%,
-    var(--color-primary-dark) 100%
-  );
+  background: #ffffff;
+}
+
+/* Absolutely-positioned background layer — keyed per slide so React
+   re-mounts it each time, triggering the CSS fade-in animation */
+.site-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  animation: heroFadeIn 1s ease forwards;
+  z-index: 0;
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .site-hero-content {
   max-width: 800px;
+  position: relative;
   z-index: 1;
 }
 
@@ -128,19 +149,23 @@ body {
   color: white;
   margin-bottom: 1rem;
   letter-spacing: -0.5px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  text-shadow:
+    0 2px 16px rgba(0, 0, 0, 0.7),
+    0 1px 4px rgba(0, 0, 0, 0.9);
 }
 
 .site-hero-maintext {
   font-size: clamp(1rem, 2.5vw, 1.4rem);
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.95);
   margin-bottom: 0.5rem;
-  font-weight: 300;
+  font-weight: 400;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
 }
 
 .site-hero-subtext {
   font-size: clamp(0.85rem, 2vw, 1rem);
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
 }
 
 .site-hero-dots {
@@ -148,6 +173,7 @@ body {
   bottom: 2rem;
   display: flex;
   gap: 0.5rem;
+  z-index: 1;
 }
 
 .site-hero-dot {

@@ -9,13 +9,13 @@ export default function Hero({ slides }) {
       setCurrent((i) => (i + 1) % slides.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [slides]);
+  }, [slides.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!slides || slides.length === 0) {
     return (
       <section id="hero" className="site-hero">
         <div className="site-hero-content">
-          <h1 className="site-hero-title">Dr. Beate Riedmann</h1>
+          <h1 className="site-hero-title">Frauenzimmer Dornbirn</h1>
         </div>
       </section>
     );
@@ -23,18 +23,26 @@ export default function Hero({ slides }) {
 
   const slide = slides[current];
 
+  const topGradient =
+    "linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0) 65%)";
+  const fullOverlay = "linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.35))";
+
   const bgStyle = slide.image
     ? {
         backgroundImage: slide.dark
-          ? `linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url(${slide.image})`
-          : `url(${slide.image})`,
+          ? `${fullOverlay}, ${topGradient}, url(${slide.image})`
+          : `${topGradient}, url(${slide.image})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
       }
     : {};
 
   return (
-    <section id="hero" className="site-hero" style={bgStyle}>
+    <section id="hero" className="site-hero">
+      {/* Keyed background div — React unmounts/remounts it on slide change,
+          triggering the CSS fade-in animation */}
+      <div key={current} className="site-hero-bg" style={bgStyle} />
+
       <div className="site-hero-content">
         <h1 className="site-hero-title">{slide.title}</h1>
         {slide.maintext && (
