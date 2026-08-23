@@ -20,7 +20,7 @@ export default async function handler(
       return res.status(upstream.status).json({ error: "Upstream error" });
     }
     const data = await upstream.json();
-    res.setHeader("Cache-Control", "s-maxage=30, stale-while-revalidate=60");
+
     return res.status(200).json(data);
   } catch {
     return res.status(502).json({ error: "Failed to fetch content" });
