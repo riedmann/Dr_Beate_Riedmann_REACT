@@ -8,8 +8,8 @@ import {
   createSessionToken,
   passwordMatches,
   verifySessionToken,
-} from "./api/auth";
-import { isSiteContent } from "./api/content-schema";
+} from "./api/auth.js";
+import { isSiteContent } from "./api/content-schema.js";
 
 // Load secrets from .env and .env.local so the dev API middleware can use them.
 loadDotenv({ path: ".env" });

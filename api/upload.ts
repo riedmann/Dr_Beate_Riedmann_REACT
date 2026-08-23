@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { put } from "@vercel/blob";
-import { verifySessionToken } from "./auth";
+import { verifySessionToken } from "./auth.js";
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
