@@ -134,7 +134,7 @@ function ImgInp({
         <input
           ref={fileRef}
           type="file"
-          accept="image/*"
+          accept="image/jpeg,image/png,image/gif,image/webp"
           style={{ display: "none" }}
           onChange={(e) => {
             const f = e.target.files?.[0];
@@ -502,7 +502,7 @@ export default function Admin() {
   const [saved, setSaved] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [pubOk, setPubOk] = useState(false);
-  const [pubErr, setPubErr] = useState(false);
+  const [pubErr, setPubErr] = useState<string | null>(null);
 
   const fetchContent = () => {
     fetch("/api/content")
@@ -562,6 +562,13 @@ export default function Admin() {
     }
   };
 
+  const logout = () => {
+    sessionStorage.removeItem("admin-token");
+    setAuthed(false);
+    setPw("");
+    setPwError("");
+  };
+
   const publish = async () => {
     setPublishing(true);
     try {
@@ -574,12 +581,25 @@ export default function Admin() {
         },
         body: JSON.stringify(content),
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (res.status === 401) {
+        sessionStorage.removeItem("admin-token");
+        setAuthed(false);
+        setPwError("Ihre Sitzung ist abgelaufen. Bitte erneut anmelden.");
+        return;
+      }
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        throw new Error(data?.error ?? `HTTP ${res.status}`);
+      }
       setPubOk(true);
       setTimeout(() => setPubOk(false), 3000);
-    } catch {
-      setPubErr(true);
-      setTimeout(() => setPubErr(false), 4000);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Unbekannter Fehler";
+      setPubErr(message);
+      setTimeout(() => setPubErr(null), 4000);
     } finally {
       setPublishing(false);
     }
@@ -625,7 +645,7 @@ export default function Admin() {
           {pubOk && <span className="adm-saved">✓ veröffentlicht</span>}
           {pubErr && (
             <span style={{ color: "#c0392b", fontSize: "0.85rem" }}>
-              ✗ Fehler — API Key prüfen
+              ✗ Veröffentlichen fehlgeschlagen: {pubErr}
             </span>
           )}
           <button className="adm-btn-secondary" onClick={save}>
@@ -647,6 +667,9 @@ export default function Admin() {
           <a href="/" className="adm-btn-ghost">
             Website
           </a>
+          <button className="adm-btn-ghost" onClick={logout}>
+            Abmelden
+          </button>
         </div>
       </header>
 

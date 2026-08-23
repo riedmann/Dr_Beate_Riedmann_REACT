@@ -1,23 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import crypto from "crypto";
-
-function verifyToken(token: string): boolean {
-  const adminPw = process.env.ADMIN_PASSWORD;
-  if (!adminPw) return false;
-  const secret = process.env.TOKEN_SECRET ?? adminPw;
-  const expected = crypto
-    .createHmac("sha256", secret)
-    .update("admin-session")
-    .digest("hex");
-  try {
-    return crypto.timingSafeEqual(
-      Buffer.from(token) as unknown as Uint8Array,
-      Buffer.from(expected) as unknown as Uint8Array,
-    );
-  } catch {
-    return false;
-  }
-}
+import { verifySessionToken } from "./auth";
+import { isSiteContent } from "./content-schema";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") return res.status(405).end();
@@ -25,8 +8,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const authHeader = (req.headers.authorization ?? "") as string;
   const token = authHeader.replace(/^Bearer\s+/i, "");
 
-  if (!verifyToken(token)) {
+  if (!verifySessionToken(token)) {
     return res.status(401).json({ error: "Unauthorized" });
+  }
+  let content: unknown = req.body;
+  if (typeof content === "string") {
+    try {
+      content = JSON.parse(content);
+    } catch {
+      return res.status(400).json({ error: "Invalid content" });
+    }
+  }
+  if (!isSiteContent(content)) {
+    return res.status(400).json({ error: "Invalid content" });
   }
 
   const binId = process.env.JSONBIN_ID;
@@ -43,7 +37,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         "Content-Type": "application/json",
         "X-Master-Key": masterKey,
       },
-      body: JSON.stringify(req.body),
+      body: JSON.stringify(content),
     });
     if (!upstream.ok) {
       return res.status(upstream.status).json({ error: "Upstream error" });

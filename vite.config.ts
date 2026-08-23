@@ -2,9 +2,14 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { createServer as createHttpServer } from "http";
 import type { IncomingMessage, ServerResponse } from "http";
-import crypto from "crypto";
 import { put } from "@vercel/blob";
 import { config as loadDotenv } from "dotenv";
+import {
+  createSessionToken,
+  passwordMatches,
+  verifySessionToken,
+} from "./api/auth";
+import { isSiteContent } from "./api/content-schema";
 
 // Load secrets from .env and .env.local so the dev API middleware can use them.
 loadDotenv({ path: ".env" });
@@ -20,27 +25,6 @@ function readBody(req: IncomingMessage): Promise<Buffer> {
     req.on("end", () => resolve(Buffer.concat(chunks as any)));
     req.on("error", reject);
   });
-}
-
-function computeToken(): string {
-  const pw = process.env.ADMIN_PASSWORD ?? "";
-  const secret = process.env.TOKEN_SECRET ?? pw;
-  return crypto
-    .createHmac("sha256", secret)
-    .update("admin-session")
-    .digest("hex");
-}
-
-function verifyToken(token: string): boolean {
-  try {
-    const expected = computeToken();
-    return crypto.timingSafeEqual(
-      Buffer.from(token) as unknown as Uint8Array,
-      Buffer.from(expected) as unknown as Uint8Array,
-    );
-  } catch {
-    return false;
-  }
 }
 
 async function handleApi(
@@ -78,18 +62,27 @@ async function handleApi(
       password?: string;
     };
     const expected = process.env.ADMIN_PASSWORD;
-    if (!body.password || !expected || body.password !== expected)
+    if (!body.password || !expected || !passwordMatches(body.password, expected))
       return json(401, { ok: false });
-    return json(200, { ok: true, token: computeToken() });
+    const token = createSessionToken();
+    if (!token) return json(500, { ok: false });
+    return json(200, { ok: true, token });
   }
 
   // POST /api/publish
   if (pathname === "/api/publish" && method === "POST") {
-    if (!verifyToken(authToken)) return json(401, { error: "Unauthorized" });
+    if (!verifySessionToken(authToken)) return json(401, { error: "Unauthorized" });
     const binId = process.env.JSONBIN_ID;
     const masterKey = process.env.JSONBIN_KEY;
     if (!binId || !masterKey) return json(500, { error: "Not configured" });
     const bodyBuf = await readBody(req);
+    let body: unknown;
+    try {
+      body = JSON.parse(bodyBuf.toString());
+    } catch {
+      return json(400, { error: "Invalid content" });
+    }
+    if (!isSiteContent(body)) return json(400, { error: "Invalid content" });
     const upstream = await fetch(`https://api.jsonbin.io/v3/b/${binId}`, {
       method: "PUT",
       headers: {
@@ -97,7 +90,7 @@ async function handleApi(
         "X-Master-Key": masterKey,
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      body: bodyBuf as any,
+      body: JSON.stringify(body) as any,
     });
     return json(
       upstream.status,
@@ -107,7 +100,7 @@ async function handleApi(
 
   // POST /api/upload
   if (pathname === "/api/upload" && method === "POST") {
-    if (!verifyToken(authToken)) return json(401, { error: "Unauthorized" });
+    if (!verifySessionToken(authToken)) return json(401, { error: "Unauthorized" });
     const filename = (
       (req.headers["x-filename"] ?? "upload") as string
     ).replace(/[^a-zA-Z0-9._-]/g, "_");

@@ -1,23 +1,27 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { put } from "@vercel/blob";
-import crypto from "crypto";
+import { verifySessionToken } from "./auth";
 
-function verifyToken(token: string): boolean {
-  const adminPw = process.env.ADMIN_PASSWORD;
-  if (!adminPw) return false;
-  const secret = process.env.TOKEN_SECRET ?? adminPw;
-  const expected = crypto
-    .createHmac("sha256", secret)
-    .update("admin-session")
-    .digest("hex");
-  try {
-    return crypto.timingSafeEqual(
-      Buffer.from(token) as unknown as Uint8Array,
-      Buffer.from(expected) as unknown as Uint8Array,
-    );
-  } catch {
-    return false;
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+
+function imageType(data: Buffer): { contentType: string; extension: string } | null {
+  if (data.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]))) return { contentType: "image/jpeg", extension: "jpg" };
+  if (data.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return { contentType: "image/png", extension: "png" };
+  if (data.subarray(0, 6).toString("ascii") === "GIF87a" || data.subarray(0, 6).toString("ascii") === "GIF89a") return { contentType: "image/gif", extension: "gif" };
+  if (data.subarray(0, 4).toString("ascii") === "RIFF" && data.subarray(8, 12).toString("ascii") === "WEBP") return { contentType: "image/webp", extension: "webp" };
+  return null;
+}
+
+async function readUpload(req: VercelRequest): Promise<Buffer> {
+  const chunks: Buffer[] = [];
+  let length = 0;
+  for await (const chunk of req) {
+    const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    length += buffer.length;
+    if (length > MAX_UPLOAD_BYTES) throw new Error("too-large");
+    chunks.push(buffer);
   }
+  return Buffer.concat(chunks);
 }
 
 export const config = { api: { bodyParser: false } };
@@ -27,22 +31,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const authHeader = (req.headers.authorization ?? "") as string;
   const token = authHeader.replace(/^Bearer\s+/i, "");
-  if (!verifyToken(token))
+  if (!verifySessionToken(token))
     return res.status(401).json({ error: "Unauthorized" });
 
-  const filename =
-    (req.headers["x-filename"] as string | undefined) ?? "upload";
-  const contentType =
-    (req.headers["content-type"] as string | undefined) ??
-    "application/octet-stream";
-
-  const sanitized = filename.replace(/[^a-zA-Z0-9._-]/g, "_");
-  const pathname = `images/${Date.now()}-${sanitized}`;
+  const length = Number(req.headers["content-length"] ?? 0);
+  if (!Number.isFinite(length) || length <= 0 || length > MAX_UPLOAD_BYTES)
+    return res.status(413).json({ error: "Invalid upload size" });
 
   try {
-    const blob = await put(pathname, req, {
+    const data = await readUpload(req);
+    const type = imageType(data);
+    if (!type) return res.status(415).json({ error: "Only JPEG, PNG, GIF, and WebP images are allowed" });
+    const blob = await put(`images/${Date.now()}-${crypto.randomUUID()}.${type.extension}`, data, {
       access: "public",
-      contentType,
+      contentType: type.contentType,
     });
     return res.status(200).json({ url: blob.url });
   } catch (err) {
