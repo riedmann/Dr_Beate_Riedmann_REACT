@@ -499,19 +499,33 @@ export default function Admin() {
   const [pwError, setPwError] = useState("");
   const [content, setContent] = useState<SiteContent>(EMPTY);
   const [section, setSection] = useState<AdminSection>("hero");
-  const [saved, setSaved] = useState(false);
+  // Publishing stays locked until the live content has loaded, so a failed
+  // load can never overwrite the website with the empty template.
+  const [loadState, setLoadState] = useState<"loading" | "ok" | "error">(
+    "loading",
+  );
   const [publishing, setPublishing] = useState(false);
   const [pubOk, setPubOk] = useState(false);
   const [pubErr, setPubErr] = useState<string | null>(null);
 
   const fetchContent = () => {
+    setLoadState("loading");
     fetch("/api/content")
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then((d: unknown) => {
         const c = (d as { record?: SiteContent }).record ?? (d as SiteContent);
+        if (!c || typeof c !== "object" || !("nav" in c) || !("contact" in c))
+          throw new Error("Ungültige Inhalte");
         setContent(c);
+        setLoadState("ok");
       })
-      .catch(() => setContent(EMPTY));
+      .catch((err: unknown) => {
+        console.error("Inhalte konnten nicht geladen werden:", err);
+        setLoadState("error");
+      });
   };
 
   React.useEffect(() => {
@@ -537,11 +551,6 @@ export default function Admin() {
     } catch {
       setPwError("Verbindungsfehler.");
     }
-  };
-
-  const save = () => {
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2500);
   };
 
   const exportJson = () => {
@@ -570,6 +579,7 @@ export default function Admin() {
   };
 
   const publish = async () => {
+    if (loadState !== "ok") return;
     setPublishing(true);
     try {
       const token = sessionStorage.getItem("admin-token") ?? "";
@@ -641,20 +651,16 @@ export default function Admin() {
       <header className="adm-header">
         <span className="adm-logo">⚙ Admin</span>
         <div className="adm-actions">
-          {saved && <span className="adm-saved">✓ gespeichert</span>}
           {pubOk && <span className="adm-saved">✓ veröffentlicht</span>}
           {pubErr && (
             <span style={{ color: "#c0392b", fontSize: "0.85rem" }}>
               ✗ Veröffentlichen fehlgeschlagen: {pubErr}
             </span>
           )}
-          <button className="adm-btn-secondary" onClick={save}>
-            Speichern
-          </button>
           <button
             className="adm-btn-primary"
             onClick={() => void publish()}
-            disabled={publishing}
+            disabled={publishing || loadState !== "ok"}
           >
             {publishing ? "…" : "↑ Veröffentlichen"}
           </button>
@@ -687,9 +693,20 @@ export default function Admin() {
         </nav>
 
         <main className="adm-main">
+          {loadState === "loading" && <p className="adm-hint">Inhalte werden geladen…</p>}
+          {loadState === "error" && (
+            <p className="adm-error">
+              Die aktuellen Inhalte konnten nicht geladen werden. Veröffentlichen
+              ist gesperrt, damit die Website nicht überschrieben wird.{" "}
+              <button className="adm-btn-secondary" onClick={fetchContent}>
+                Erneut laden
+              </button>
+            </p>
+          )}
           <p className="adm-hint">
-            Speichern, dann "↑ Veröffentlichen" für sofortige Live-Wirkung ohne
-            Redeploy.
+            Änderungen werden erst mit "↑ Veröffentlichen" gespeichert und sind
+            dann sofort live. Ungespeicherte Änderungen gehen beim Neuladen der
+            Seite verloren.
           </p>
 
           {section === "nav" && (

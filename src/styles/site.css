@@ -7,7 +7,12 @@
   --color-white: #ffffff;
   --color-section-dark: #3a3530;
   --font-family: "Jost", "Segoe UI", system-ui, sans-serif;
-  --font-family-heading: "Cormorant Garamond", Georgia, serif;
+  --font-family-heading: var(--font-family);
+  /* Type scale: one family (Jost), hierarchy via weight + tracking */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --tracking-label: 0.16em;
   --transition: all 0.3s ease;
   --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   --border-radius: 8px;
@@ -56,12 +61,12 @@ body {
 }
 
 .site-navbar-brand {
-  font-size: 1.15rem;
-  font-weight: 600;
+  font-size: 0.92rem;
+  font-weight: var(--weight-medium);
   font-family: var(--font-family-heading);
-  letter-spacing: 0.5px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   color: white;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
 }
 
@@ -75,8 +80,8 @@ body {
   color: white;
   text-decoration: none;
   font-size: 0.88rem;
-  font-weight: 500;
-  letter-spacing: 0.5px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0.06em;
   transition: var(--transition);
   opacity: 0.9;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
@@ -153,12 +158,12 @@ body {
 
 .site-hero-title {
   font-size: clamp(2.2rem, 5.5vw, 4rem);
-  font-weight: 600;
+  font-weight: var(--weight-light);
   font-family: var(--font-family-heading);
-
+  line-height: 1.15;
   color: white;
   margin-bottom: 1rem;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.01em;
   text-shadow:
     0 2px 16px rgba(0, 0, 0, 0.7),
     0 1px 4px rgba(0, 0, 0, 0.9);
@@ -168,12 +173,13 @@ body {
   font-size: clamp(1rem, 2.5vw, 1.4rem);
   color: rgba(255, 255, 255, 0.95);
   margin-bottom: 0.5rem;
-  font-weight: 400;
+  font-weight: var(--weight-regular);
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
 }
 
 .site-hero-subtext {
-  font-size: clamp(0.85rem, 2vw, 1rem);
+  font-size: clamp(0.78rem, 1.8vw, 0.9rem);
+  letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.88);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
 }
@@ -186,22 +192,55 @@ body {
   z-index: 1;
 }
 
-.site-hero-notice-center {
-  font-size: clamp(1.1rem, 2.8vw, 1.6rem);
-  font-weight: 600;
-  color: white;
-  line-height: 1.6;
-  letter-spacing: 0.2px;
-  text-shadow:
-    0 2px 16px rgba(0, 0, 0, 0.7),
-    0 1px 4px rgba(0, 0, 0, 0.9);
-  max-width: 700px;
+.site-hero-notice {
+  max-width: 620px;
   margin: 0 auto;
-  padding: 1.5rem 2rem;
-  background: rgba(58, 53, 48, 0.72);
-  border-radius: 8px;
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(212, 197, 176, 0.35);
+  padding: 1.75rem 2.25rem 1.9rem;
+  background: rgba(255, 253, 249, 0.94);
+  color: var(--color-dark);
+  border-radius: var(--border-radius);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+  animation: site-notice-in 0.6s ease both;
+}
+
+.site-hero-notice-label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-family);
+  font-size: 0.72rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+}
+
+.site-hero-notice-text {
+  font-family: var(--font-family);
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+
+@keyframes site-notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 600px) {
+  .site-hero-notice {
+    margin: 0 1rem;
+    padding: 1.4rem 1.4rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-hero-notice {
+    animation: none;
+  }
 }
 
 .site-hero-dot {
@@ -246,9 +285,10 @@ body {
 }
 
 .site-section-title {
-  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-  font-weight: 600;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: var(--weight-light);
   font-family: var(--font-family-heading);
+  letter-spacing: -0.005em;
   text-align: center;
   margin-bottom: 1rem;
 }
@@ -310,12 +350,14 @@ body {
 
 .site-card-title {
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   margin-bottom: 0.25rem;
 }
 
 .site-card-role {
-  font-size: 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   opacity: 0.7;
   margin-bottom: 0.75rem;
 }
@@ -361,6 +403,7 @@ body {
 
 .site-service-overlay h3 {
   margin-bottom: 0.75rem;
+  font-weight: var(--weight-medium);
 }
 
 .site-service-no-image {
@@ -383,6 +426,7 @@ body {
   color: var(--color-primary);
   margin-bottom: 0.75rem;
   font-size: 1.1rem;
+  font-weight: var(--weight-medium);
 }
 
 .site-service-no-image p {
@@ -406,9 +450,10 @@ body {
 
 .site-contact-item strong {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
+  font-weight: var(--weight-medium);
   text-transform: uppercase;
-  letter-spacing: 1.5px;
+  letter-spacing: var(--tracking-label);
   opacity: 0.65;
   margin-bottom: 0.35rem;
 }
@@ -437,7 +482,7 @@ body {
 }
 
 .site-hours-table td:first-child {
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   min-width: 120px;
   opacity: 0.85;
 }

@@ -1,16 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { put } from "@vercel/blob";
-import { verifySessionToken } from "./auth.js";
-
-const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
-
-function imageType(data: Buffer): { contentType: string; extension: string } | null {
-  if (data.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]))) return { contentType: "image/jpeg", extension: "jpg" };
-  if (data.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return { contentType: "image/png", extension: "png" };
-  if (data.subarray(0, 6).toString("ascii") === "GIF87a" || data.subarray(0, 6).toString("ascii") === "GIF89a") return { contentType: "image/gif", extension: "gif" };
-  if (data.subarray(0, 4).toString("ascii") === "RIFF" && data.subarray(8, 12).toString("ascii") === "WEBP") return { contentType: "image/webp", extension: "webp" };
-  return null;
-}
+import { verifySessionToken } from "./_auth.js";
+import { MAX_UPLOAD_BYTES, imageType } from "./_image.js";
 
 async function readUpload(req: VercelRequest): Promise<Buffer> {
   const chunks: Buffer[] = [];
