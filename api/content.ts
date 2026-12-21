@@ -5,16 +5,16 @@ export default async function handler(
   res: VercelResponse,
 ) {
   const binId = process.env.JSONBIN_ID;
-  const masterKey = process.env.JSONBIN_KEY;
+  const accessKey = process.env.JSONBIN_KEY;
 
-  if (!binId || !masterKey) {
+  if (!binId || !accessKey) {
     return res.status(500).json({ error: "Server not configured" });
   }
 
   try {
     const upstream = await fetch(
       `https://api.jsonbin.io/v3/b/${binId}/latest`,
-      { headers: { "X-Master-Key": masterKey } },
+      { headers: { "X-Access-Key": accessKey } },
     );
     if (!upstream.ok) {
       return res.status(upstream.status).json({ error: "Upstream error" });
