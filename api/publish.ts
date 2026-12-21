@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { verifySessionToken } from "./auth.js";
-import { isSiteContent } from "./content-schema.js";
+import { verifySessionToken } from "./_auth.js";
+import { isSiteContent } from "./_content-schema.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") return res.status(405).end();

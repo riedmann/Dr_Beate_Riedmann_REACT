@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { createSessionToken, passwordMatches } from "./auth.js";
+import { createSessionToken, passwordMatches } from "./_auth.js";
 
 const MAX_ATTEMPTS = 5;
 const WINDOW_MS = 15 * 60 * 1000;

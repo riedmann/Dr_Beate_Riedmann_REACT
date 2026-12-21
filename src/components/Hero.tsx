@@ -67,7 +67,10 @@ export default function Hero({ slides, notice, noticeActive }: Props) {
 
       <div className="site-hero-content">
         {noticeActive && notice ? (
-          <p className="site-hero-notice-center">{notice}</p>
+          <div className="site-hero-notice" role="note">
+            <span className="site-hero-notice-label">Hinweis</span>
+            <p className="site-hero-notice-text">{notice}</p>
+          </div>
         ) : (
           <>
             {slide.title && <h1 className="site-hero-title">{slide.title}</h1>}

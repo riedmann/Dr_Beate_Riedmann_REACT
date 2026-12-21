@@ -1,6 +1,5 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { createServer as createHttpServer } from "http";
 import type { IncomingMessage, ServerResponse } from "http";
 import { put } from "@vercel/blob";
 import { config as loadDotenv } from "dotenv";
@@ -8,8 +7,9 @@ import {
   createSessionToken,
   passwordMatches,
   verifySessionToken,
-} from "./api/auth.js";
-import { isSiteContent } from "./api/content-schema.js";
+} from "./api/_auth.js";
+import { isSiteContent } from "./api/_content-schema.js";
+import { MAX_UPLOAD_BYTES, imageType } from "./api/_image.js";
 
 // Load secrets from .env and .env.local so the dev API middleware can use them.
 loadDotenv({ path: ".env" });
@@ -101,27 +101,22 @@ async function handleApi(
   // POST /api/upload
   if (pathname === "/api/upload" && method === "POST") {
     if (!verifySessionToken(authToken)) return json(401, { error: "Unauthorized" });
-    const filename = (
-      (req.headers["x-filename"] ?? "upload") as string
-    ).replace(/[^a-zA-Z0-9._-]/g, "_");
-    const contentType =
-      (req.headers["content-type"] as string | undefined) ??
-      "application/octet-stream";
     const bodyBuf = await readBody(req);
+    if (bodyBuf.length === 0 || bodyBuf.length > MAX_UPLOAD_BYTES)
+      return json(413, { error: "Invalid upload size" });
+    const type = imageType(bodyBuf);
+    if (!type)
+      return json(415, { error: "Only JPEG, PNG, GIF, and WebP images are allowed" });
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const blob = await put(`images/${Date.now()}-${filename}`, bodyBuf as any, {
+    const blob = await put(`images/${Date.now()}-${crypto.randomUUID()}.${type.extension}`, bodyBuf as any, {
       access: "public",
-      contentType,
+      contentType: type.contentType,
     });
     return json(200, { url: blob.url });
   }
 
   json(404, { error: "Not found" });
 }
-
-// Silence unused-import warning — createHttpServer is only referenced in the
-// type signature of configureServer; actual usage is implicit via connect.
-void createHttpServer;
 
 export default defineConfig({
   test: {
@@ -153,14 +148,4 @@ export default defineConfig({
       },
     },
   ],
-  optimizeDeps: {
-    // Scan only from the root entry — avoids picking up old CRA backup files
-    entries: ["index.html"],
-    // Handle old .js files that still contain JSX syntax
-    esbuildOptions: {
-      loader: {
-        ".js": "jsx",
-      },
-    },
-  },
 });

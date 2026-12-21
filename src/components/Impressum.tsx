@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import "../styles/site.css";
 import styles from "./Impressum.module.css";
 
 export default function Impressum() {
@@ -7,9 +8,8 @@ export default function Impressum() {
     <div>
       <div
         style={{
-          background: "#00675D",
+          background: "var(--color-dark)",
           padding: "1rem 2rem",
-          fontFamily: "Montserrat, sans-serif",
         }}
       >
         <Link
@@ -18,7 +18,8 @@ export default function Impressum() {
             color: "white",
             textDecoration: "none",
             fontSize: "0.9rem",
-            fontWeight: 500,
+            fontWeight: 400,
+            letterSpacing: "0.06em",
           }}
         >
           ← Zurück zur Startseite
@@ -54,23 +55,6 @@ export default function Impressum() {
           <br />
           <strong>Berufsbezeichnung:</strong> Fachärztin für Gynäkologie und
           Geburtshilfe
-        </p>
-
-        <h2>EU-Streitschlichtung</h2>
-        <p>
-          Gemäß Verordnung über Online-Streitbeilegung in
-          Verbraucherangelegenheiten (ODR-Verordnung) möchten wir Sie über die
-          Online-Streitbeilegungsplattform (OS-Plattform) informieren.
-          Verbraucher haben die Möglichkeit, Beschwerden an die Online
-          Streitbeilegungsplattform der Europäischen Kommission unter{" "}
-          <a href="http://ec.europa.eu/odr" rel="noopener noreferrer">
-            http://ec.europa.eu/odr
-          </a>{" "}
-          zu richten.
-        </p>
-        <p>
-          Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren
-          vor einer Verbraucherschlichtungsstelle teilzunehmen.
         </p>
 
         <h2>Haftung für Inhalte dieser Webseite</h2>
