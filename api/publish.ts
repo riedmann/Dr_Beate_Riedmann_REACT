@@ -24,9 +24,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const binId = process.env.JSONBIN_ID;
-  const masterKey = process.env.JSONBIN_KEY;
+  const accessKey = process.env.JSONBIN_KEY;
 
-  if (!binId || !masterKey) {
+  if (!binId || !accessKey) {
     return res.status(500).json({ error: "Server not configured" });
   }
 
@@ -35,7 +35,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        "X-Master-Key": masterKey,
+        "X-Access-Key": accessKey,
       },
       body: JSON.stringify(content),
     });

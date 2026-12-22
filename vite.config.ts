@@ -47,11 +47,11 @@ async function handleApi(
   // GET /api/content
   if (pathname === "/api/content" && method === "GET") {
     const binId = process.env.JSONBIN_ID;
-    const masterKey = process.env.JSONBIN_KEY;
-    if (!binId || !masterKey) return json(500, { error: "Not configured" });
+    const accessKey = process.env.JSONBIN_KEY;
+    if (!binId || !accessKey) return json(500, { error: "Not configured" });
     const upstream = await fetch(
       `https://api.jsonbin.io/v3/b/${binId}/latest`,
-      { headers: { "X-Master-Key": masterKey } },
+      { headers: { "X-Access-Key": accessKey } },
     );
     return json(upstream.status, await upstream.json());
   }
@@ -73,8 +73,8 @@ async function handleApi(
   if (pathname === "/api/publish" && method === "POST") {
     if (!verifySessionToken(authToken)) return json(401, { error: "Unauthorized" });
     const binId = process.env.JSONBIN_ID;
-    const masterKey = process.env.JSONBIN_KEY;
-    if (!binId || !masterKey) return json(500, { error: "Not configured" });
+    const accessKey = process.env.JSONBIN_KEY;
+    if (!binId || !accessKey) return json(500, { error: "Not configured" });
     const bodyBuf = await readBody(req);
     let body: unknown;
     try {
@@ -87,7 +87,7 @@ async function handleApi(
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        "X-Master-Key": masterKey,
+        "X-Access-Key": accessKey,
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       body: JSON.stringify(body) as any,
