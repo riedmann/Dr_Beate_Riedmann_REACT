@@ -41,6 +41,16 @@
   margin-bottom: 0.8rem;
 }
 
+.adm-warning {
+  display: block;
+  margin-top: 0.4rem;
+  color: #b45309;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
 /* ---- Header ---- */
 .adm-header {
   background: #0f172a;
