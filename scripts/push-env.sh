@@ -13,9 +13,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 VARS=(JSONBIN_ID JSONBIN_KEY ADMIN_PASSWORD TOKEN_SECRET)
-# Preview variables that were scoped to a single Git branch; removed so the
-# new value applies to every Preview branch.
-SCOPED_PREVIEW_BRANCHES=(develop)
 
 [ -f .env ] || { echo "Keine .env gefunden." >&2; exit 1; }
 [ -f .vercel/project.json ] || [ -f .vercel/repo.json ] || {
@@ -33,6 +30,22 @@ value_of() {
   ' "$1"
 }
 
+# push NAME ENVIRONMENTS TYPE_FLAG: overwrites in place (nothing is deleted
+# first) and retries, because the Vercel API occasionally drops a request.
+push() {
+  local attempt log
+  for attempt in 1 2 3; do
+    if log=$(value_of "$1" | vercel env add "$1" "$2" "$3" \
+      --force --non-interactive 2>&1); then
+      return 0
+    fi
+    sleep 2
+  done
+  echo "✗ $1 ($2) konnte nicht gesetzt werden:" >&2
+  echo "$log" >&2
+  exit 1
+}
+
 for name in "${VARS[@]}"; do
   if ! value_of "$name" >/dev/null; then
     echo "✗ $name fehlt oder ist leer in .env – abgebrochen." >&2
@@ -43,21 +56,11 @@ done
 for name in "${VARS[@]}"; do
   echo "→ $name"
 
-  # Remove every existing entry so no old or branch-scoped value survives.
-  for env in production preview development; do
-    vercel env rm "$name" "$env" -y >/dev/null 2>&1 || true
-  done
-  for branch in "${SCOPED_PREVIEW_BRANCHES[@]}"; do
-    vercel env rm "$name" preview "$branch" -y >/dev/null 2>&1 || true
-  done
-
   # Production + Preview: Secret (hidden in the dashboard).
-  value_of "$name" | vercel env add "$name" production,preview \
-    --sensitive --force --non-interactive >/dev/null
+  push "$name" production,preview --sensitive
   # Development: Vercel does not allow Secrets here, so it is stored as
   # Config (readable via 'vercel env pull').
-  value_of "$name" | vercel env add "$name" development \
-    --no-sensitive --force --non-interactive >/dev/null
+  push "$name" development --no-sensitive
 
   echo "  ✓ Production, Preview, Development"
 done
