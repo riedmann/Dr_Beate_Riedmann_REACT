@@ -29,7 +29,7 @@ function TeamCard({ member }: { member: TeamMember }) {
 
 export default function Team({ content }: { content: TeamContent }) {
   return (
-    <section id="team" className="site-section site-section-dark">
+    <section id="team" className="site-section">
       <div className="site-container">
         <h2 className="site-section-title">{content.title}</h2>
         {content.description && (

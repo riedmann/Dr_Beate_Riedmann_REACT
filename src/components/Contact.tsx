@@ -3,7 +3,7 @@ import type { ContactContent } from "../types/content";
 
 export default function Contact({ content }: { content: ContactContent }) {
   return (
-    <section id="contact" className="site-section site-section-teal">
+    <section id="contact" className="site-section">
       <div className="site-container">
         <h2 className="site-section-title">{content.name}</h2>
 
