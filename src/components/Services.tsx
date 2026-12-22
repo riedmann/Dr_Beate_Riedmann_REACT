@@ -28,7 +28,7 @@ function ServiceCard({ item }: { item: ServiceItem }) {
 
 export default function Services({ content }: { content: ServicesContent }) {
   return (
-    <section id="services" className="site-section site-section-light">
+    <section id="services" className="site-section">
       <div className="site-container">
         <h2 className="site-section-title">{content.title}</h2>
         {content.description && (

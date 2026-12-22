@@ -8,14 +8,14 @@ export default function Impressum() {
     <div>
       <div
         style={{
-          background: "var(--color-dark)",
+          borderBottom: "1px solid rgba(58, 53, 48, 0.12)",
           padding: "1rem 2rem",
         }}
       >
         <Link
           to="/"
           style={{
-            color: "white",
+            color: "var(--color-dark)",
             textDecoration: "none",
             fontSize: "0.9rem",
             fontWeight: 400,
