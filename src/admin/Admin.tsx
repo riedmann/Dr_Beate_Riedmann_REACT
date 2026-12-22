@@ -1,5 +1,11 @@
 import React, { useState } from "react";
 import "./admin.css";
+import {
+  CARD_IMAGE,
+  HERO_IMAGE,
+  prepareImage,
+  type ImageSpec,
+} from "./image";
 import type {
   SiteContent,
   NavContent,
@@ -80,33 +86,45 @@ function inp(
 function ImgInp({
   label,
   value,
+  spec,
   onChange,
 }: {
   label: string;
   value: string;
+  spec: ImageSpec;
   onChange: (v: string) => void;
 }) {
   const [uploading, setUploading] = React.useState(false);
+  // Real size of the image currently shown in the preview.
+  const [loaded, setLoaded] = React.useState<{
+    src: string;
+    width: number;
+    height: number;
+  } | null>(null);
+  const size = loaded?.src === value ? loaded : null;
   const fileRef = React.useRef<HTMLInputElement>(null);
 
   const upload = async (file: File) => {
     setUploading(true);
     try {
+      const image = await prepareImage(file, spec);
       const token = sessionStorage.getItem("admin-token") ?? "";
       const res = await fetch("/api/upload", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
-          "Content-Type": file.type,
-          "x-filename": file.name,
+          "Content-Type": image.type,
         },
-        body: file,
+        body: image,
       });
+      if (res.status === 401)
+        throw new Error("Sitzung abgelaufen, bitte neu anmelden.");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const { url } = (await res.json()) as { url: string };
       onChange(url);
-    } catch {
-      alert("Upload fehlgeschlagen.");
+    } catch (err) {
+      const reason = err instanceof Error ? ` (${err.message})` : "";
+      alert(`Upload fehlgeschlagen.${reason}`);
     } finally {
       setUploading(false);
     }
@@ -147,6 +165,13 @@ function ImgInp({
         <img
           src={value}
           alt=""
+          onLoad={(e) =>
+            setLoaded({
+              src: value,
+              width: e.currentTarget.naturalWidth,
+              height: e.currentTarget.naturalHeight,
+            })
+          }
           style={{
             marginTop: "0.4rem",
             maxHeight: "80px",
@@ -154,6 +179,12 @@ function ImgInp({
             objectFit: "cover",
           }}
         />
+      )}
+      {size && size.width < spec.minWidth && (
+        <span className="adm-warning">
+          ⚠ Bild ist zu klein ({size.width} × {size.height} px) und kann
+          unscharf wirken. Empfohlen sind mindestens {spec.minWidth} px Breite.
+        </span>
       )}
     </label>
   );
@@ -296,6 +327,7 @@ function HeroEditor({
           <ImgInp
             label="Bild-URL"
             value={s.image}
+            spec={HERO_IMAGE}
             onChange={(v) => updateSlide(i, "image", v)}
           />
           <label className="adm-label adm-check">
@@ -364,6 +396,7 @@ function TeamEditor({
           <ImgInp
             label="Bild-URL"
             value={m.image}
+            spec={CARD_IMAGE}
             onChange={(v) => updateMember(i, "image", v)}
           />
         </div>
@@ -423,6 +456,7 @@ function ServicesEditor({
           <ImgInp
             label="Bild-URL"
             value={it.image}
+            spec={CARD_IMAGE}
             onChange={(v) => updateItem(i, "image", v)}
           />
         </div>
